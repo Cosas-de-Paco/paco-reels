@@ -1,26 +1,224 @@
 {
-  "nota": "Fechas de publicacion 10:00 Europe/Madrid. estado: libre | programado | publicado | fallo | reservado. Al acabarse la lista, anadir fechas cada 2 dias desde la ultima.",
-  "reels": [
-    {"fecha": "2026-11-20", "numero": 20, "slug": "guerra-termostato", "tema": "La guerra del termostato", "estado": "publicado"},
-    {"fecha": "2026-11-22", "numero": 21, "slug": "estoy-llegando", "tema": "Estoy llegando", "estado": "publicado"},
-    {"fecha": "2026-11-24", "numero": 22, "slug": "aparcamiento", "tema": "Aparcamiento imposible", "estado": "publicado"},
-    {"fecha": "2026-11-26", "numero": 23, "slug": "black-friday", "tema": "Black Friday", "estado": "publicado"},
-    {"fecha": "2026-11-28", "numero": 24, "slug": "llamada-mama", "tema": "La llamada de mamá", "portada_ms": 28400, "estado": "publicado"},
-    {"fecha": "2026-12-01", "numero": 25, "slug": "calendario-adviento", "tema": "El calendario de Adviento (era el del gato)", "portada_ms": 17500, "estado": "programado"},
-    {"fecha": "2026-12-03", "estado": "libre"},
-    {"fecha": "2026-12-05", "estado": "libre"},
-    {"fecha": "2026-12-07", "estado": "libre"},
-    {"fecha": "2026-12-09", "estado": "libre"},
-    {"fecha": "2026-12-11", "estado": "libre"},
-    {"fecha": "2026-12-13", "estado": "libre"},
-    {"fecha": "2026-12-15", "estado": "libre"},
-    {"fecha": "2026-12-17", "estado": "libre"},
-    {"fecha": "2026-12-19", "estado": "libre"},
-    {"fecha": "2026-12-21", "estado": "libre"},
-    {"fecha": "2026-12-23", "estado": "libre"},
-    {"fecha": "2026-12-25", "estado": "libre"},
-    {"fecha": "2026-12-27", "estado": "libre"},
-    {"fecha": "2026-12-29", "estado": "libre"},
-    {"fecha": "2026-12-31", "estado": "libre"}
-  ]
+ "nota": "Fechas de publicacion 10:00 Europe/Madrid. estado: libre | programado | publicado | fallo | reservado. Del 1 al 24 de diciembre (Adviento) se publica TODOS los dias; despues se vuelve a dias alternos. Las fechas con 'adviento' llevan tema e idea aprobados: ver TAREA.md, seccion Adviento. Al acabarse la lista, anadir fechas cada 2 dias desde la ultima.",
+ "reels": [
+  {
+   "fecha": "2026-11-20",
+   "numero": 20,
+   "slug": "guerra-termostato",
+   "tema": "La guerra del termostato",
+   "estado": "publicado"
+  },
+  {
+   "fecha": "2026-11-22",
+   "numero": 21,
+   "slug": "estoy-llegando",
+   "tema": "Estoy llegando",
+   "estado": "publicado"
+  },
+  {
+   "fecha": "2026-11-24",
+   "numero": 22,
+   "slug": "aparcamiento",
+   "tema": "Aparcamiento imposible",
+   "estado": "publicado"
+  },
+  {
+   "fecha": "2026-11-26",
+   "numero": 23,
+   "slug": "black-friday",
+   "tema": "Black Friday",
+   "estado": "publicado"
+  },
+  {
+   "fecha": "2026-11-28",
+   "numero": 24,
+   "slug": "llamada-mama",
+   "tema": "La llamada de mamá",
+   "portada_ms": 28400,
+   "estado": "publicado"
+  },
+  {
+   "fecha": "2026-12-01",
+   "numero": 25,
+   "slug": "calendario-adviento",
+   "tema": "El calendario de Adviento",
+   "portada_ms": 17500,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-02",
+   "numero": 26,
+   "slug": "luces-arbol",
+   "tema": "Las luces del árbol",
+   "portada_ms": 2200,
+   "estado": "programado",
+   "adviento": 2
+  },
+  {
+   "fecha": "2026-12-03",
+   "estado": "libre",
+   "adviento": 3,
+   "tema": "El polvorón",
+   "idea": "Paco se mete un polvorón entero en la boca y justo llama mamá por videollamada: no puede hablar, tose nube de harina. Fórmula: madre + glotonería."
+  },
+  {
+   "fecha": "2026-12-04",
+   "estado": "libre",
+   "adviento": 4,
+   "tema": "El amigo invisible de la oficina",
+   "idea": "Sorteo del amigo invisible en el trabajo: a Paco le toca el jefe. Fórmula: trabajo, compañero reconocible."
+  },
+  {
+   "fecha": "2026-12-05",
+   "estado": "libre",
+   "adviento": 5,
+   "tema": "La foto de Navidad familiar",
+   "idea": "Foto de grupo con el temporizador: Paco mete barriga justo en el clic y le sale todo mal. Fórmula: mete barriga."
+  },
+  {
+   "fecha": "2026-12-06",
+   "estado": "libre",
+   "adviento": 6,
+   "tema": "El jersey de renos de la abuela",
+   "idea": "La abuela le regala un jersey de renos horroroso y Paco tiene que ponérselo delante de ella (y luego sale a la calle con él). Fórmula: abuela."
+  },
+  {
+   "fecha": "2026-12-07",
+   "estado": "libre",
+   "adviento": 7,
+   "tema": "Lunes de diciembre, 4 grados",
+   "idea": "Despertador del lunes con frío polar: salir de la manta es una misión imposible. Fórmula: El lunes de Paco."
+  },
+  {
+   "fecha": "2026-12-08",
+   "estado": "libre",
+   "adviento": 8,
+   "tema": "El último trozo de turrón",
+   "idea": "Festivo en familia: queda un trozo de turrón y nadie lo coge por educación. Fórmula: La última croqueta."
+  },
+  {
+   "fecha": "2026-12-09",
+   "estado": "libre",
+   "adviento": 9,
+   "tema": "Envolver un regalo",
+   "idea": "El celo que no encuentra el principio, el papel que no llega, el gato dentro de la caja. Fórmula: ley de Murphy."
+  },
+  {
+   "fecha": "2026-12-10",
+   "estado": "libre",
+   "adviento": 10,
+   "tema": "La cena de empresa",
+   "idea": "El jefe coge el micro en la cena de empresa y Paco acaba en el karaoke. Fórmula: trabajo + vergüenza."
+  },
+  {
+   "fecha": "2026-12-11",
+   "estado": "libre",
+   "adviento": 11,
+   "tema": "El regalo escondido",
+   "idea": "Paco esconde el regalo de su pareja y ella lo encuentra en todos los escondites. Fórmula: pareja."
+  },
+  {
+   "fecha": "2026-12-12",
+   "estado": "libre",
+   "adviento": 12,
+   "tema": "Las luces del vecino",
+   "idea": "Paco pone luces en el balcón; el vecino pone más; escalada hasta dejar sin luz al barrio. Fórmula: escalada tipo termostato."
+  },
+  {
+   "fecha": "2026-12-13",
+   "estado": "libre",
+   "adviento": 13,
+   "tema": "Mamá organiza Nochebuena",
+   "idea": "Mamá llama para preguntar cuántos sois y qué traes; acaba encargándole a Paco 40 croquetas. Fórmula: La llamada de mamá."
+  },
+  {
+   "fecha": "2026-12-14",
+   "estado": "libre",
+   "adviento": 14,
+   "tema": "El villancico pegadizo",
+   "idea": "Un villancico suena en la oficina a las 9:00 y a Paco se le queda en la cabeza todo el día. Fórmula: frustración del lunes."
+  },
+  {
+   "fecha": "2026-12-15",
+   "estado": "libre",
+   "adviento": 15,
+   "tema": "El regalo horrible",
+   "idea": "Abrir un regalo horrible delante de quien lo ha hecho y fingir que encanta. Fórmula: familia."
+  },
+  {
+   "fecha": "2026-12-16",
+   "estado": "libre",
+   "adviento": 16,
+   "tema": "La báscula de diciembre",
+   "idea": "Tras las comidas de empresa, Paco se sube a la báscula y negocia con ella. Fórmula: mete barriga."
+  },
+  {
+   "fecha": "2026-12-17",
+   "estado": "libre",
+   "adviento": 17,
+   "tema": "El turrón duro",
+   "idea": "El turrón duro de la abuela contra los dientes de Paco. Fórmula: abuela + comida."
+  },
+  {
+   "fecha": "2026-12-18",
+   "estado": "libre",
+   "adviento": 18,
+   "tema": "Volver a casa por Navidad",
+   "idea": "La maleta que no cierra y la madre que la llena de tuppers en la estación. Fórmula: madre."
+  },
+  {
+   "fecha": "2026-12-19",
+   "estado": "libre",
+   "adviento": 19,
+   "tema": "Compras de última hora",
+   "idea": "Centro comercial el sábado antes de Navidad: aparcar, colas y el regalo agotado. Fórmula: aparcamiento + Murphy."
+  },
+  {
+   "fecha": "2026-12-20",
+   "estado": "libre",
+   "adviento": 20,
+   "tema": "El tupper de la abuela",
+   "idea": "La abuela no te deja irte sin cinco tuppers y Paco ya no puede con ellos. Fórmula: abuela + comida."
+  },
+  {
+   "fecha": "2026-12-21",
+   "estado": "libre",
+   "adviento": 21,
+   "tema": "El décimo de la oficina",
+   "idea": "Víspera del sorteo: todos en la oficina llevan el décimo menos Paco. Fórmula: trabajo + miedo a quedarse fuera."
+  },
+  {
+   "fecha": "2026-12-22",
+   "estado": "libre",
+   "adviento": 22,
+   "tema": "El Gordo",
+   "idea": "Día de la lotería: Paco comprueba su décimo número a número… Fórmula: suspense + giro."
+  },
+  {
+   "fecha": "2026-12-23",
+   "estado": "libre",
+   "adviento": 23,
+   "tema": "Mamá cocina para cuarenta",
+   "idea": "Somos seis y mamá cocina como para cuarenta; Paco come hasta reventar. Fórmula: madre + glotonería."
+  },
+  {
+   "fecha": "2026-12-24",
+   "estado": "libre",
+   "adviento": 24,
+   "tema": "Nochebuena con el cuñado",
+   "idea": "El cuñado que lo sabe todo en la cena de Nochebuena y la última gamba. Fórmula: familia + La última croqueta."
+  },
+  {
+   "fecha": "2026-12-26",
+   "estado": "libre"
+  },
+  {
+   "fecha": "2026-12-28",
+   "estado": "libre"
+  },
+  {
+   "fecha": "2026-12-30",
+   "estado": "libre"
+  }
+ ]
 }

@@ -4,12 +4,18 @@ Esta tarea se ejecuta cada día a las 10:17 (Europe/Madrid) en una sesión nueva
 
 ## Reglas fijas de publicación (cuenta Instagram cosas.de.paco)
 - Metricool, marca blogId `7780607`, zona `Europe/Madrid`, Instagram tipo `REEL`, `showReelOnFeed: true`, `autoPublish: true`.
-- Hora: 10:00 Madrid. Días alternos: un día de publicación y uno de descanso.
-- Fechas de publicación de esta tarea: 2026-11-28, y desde 2026-12-03 cada 2 días (12-05, 12-07, 12-09…). Las fechas están en `calendario.json`.
-- 2026-12-01 está reservado para el reel del calendario de Adviento: esta tarea no lo hace.
+- Hora: 10:00 Madrid. Días alternos (un día de publicación y uno de descanso), salvo en Adviento: del 1 al 24 de diciembre de 2026 se publica un reel cada día (decisión de Sergio, 29 nov). Después del 24 se vuelve a días alternos. Las fechas están en `calendario.json`.
 - Portada siempre: `videoCoverMilliseconds` en el momento de más tensión, con la cara de Paco grande y el rótulo del planteamiento visible (nunca 0).
 - Texto en castellano de España, 2-3 líneas: empieza por la situación en una línea (sin desvelar el giro) y acaba con un «Mándaselo a…» concreto (ver GUIA-AUDIENCIA.md). Exactamente 5 hashtags: 1-2 de formato (#animacionespañol #humoranimado), 2 del tema concreto, y #cosasdepaco. Nada de #fyp ni #viral.
 - Vídeo: URL raw pública del repo, `https://raw.githubusercontent.com/Cosas-de-Paco/paco-reels/main/videos/<archivo>.mp4` (Metricool la acepta y copia el vídeo; comprobado el 2026-11-18).
+
+## Adviento (1-24 dic 2026): un reel diario
+- Cada fecha de diciembre en `calendario.json` trae `adviento` (día), `tema` e `idea`: están aprobados, úsalos sin elegir otro. Adapta el guion de la idea a las reglas de GUIA-AUDIENCIA.md.
+- Primer rótulo (t = 0): empieza por «N de diciembre:» y plantea la situación, p. ej. «2 de diciembre:\ntoca poner las *luces*».
+- Carga `adv.js` después de `p20.js` (y antes de tu `p<N>.js`) y llama a `advBadge(N, t)` en `draw` justo antes de `grain(...)`: es la ventanita del calendario con el día, arriba a la derecha. Tiene también `star5` y `xBulb` (bombillas de colores).
+- Hashtags: #animacionespañol #humoranimado + 2 del tema (uno puede ser #navidad) + #cosasdepaco.
+- Ejemplo completo hecho: `fuente/arbol.html` + `fuente/p26.js` + `fuente/sfx_arbol.py` (reel 26). Parte de él o de `calendario.html`.
+- Si una fecha de Adviento ya está programada en Metricool (la hacen a veces a mano desde el proyecto), no produzcas: marca el calendario si hace falta y sigue.
 
 ## Qué hacer en cada ejecución
 Hoy = fecha actual en Madrid.
