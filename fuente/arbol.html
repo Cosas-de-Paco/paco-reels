@@ -1,0 +1,208 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:"Fredoka";src:url("Fredoka.ttf")}html,body{margin:0;padding:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="common.js"></script><script src="hd.js"></script><script src="fx.js"></script><script src="body2.js"></script><script src="cel.js"></script><script src="props14.js"></script><script src="lib.js"></script><script src="arms.js"></script><script src="anim.js"></script><script src="p20.js"></script><script src="adv.js"></script><script src="p26.js"></script>
+<script>
+// Reel 26: Las luces del árbol (38 s). Adviento, día 2. Sin título ni iris: rótulo en t = 0.
+const T = { flash: 5.4, pull: 9.4, later: 12.6, plug: 16.0, check: 20.6, cat: 27.4, wrap: 32.0, jan: 35.2, end: 38.0 };
+const WARM = { top: '#FFE0B0', bot: '#5A6AC0', a: 0.25 };
+const SEPIA = { top: '#FFD9A0', bot: '#8A5A2A', a: 0.75 };
+const OPT = o => Object.assign({ dof: 3, grade: WARM, rim: { col: '#FFE6B5', a: 0.5 }, bloom: 0.25, vig: 0.38 }, o);
+const PACO = () => ({ outfit: 'paco', x: 400, y: 1830, s: 0.95 });
+const TREE = { x: 820, y: 1640, s: 0.95 };
+const BOX = { x: 660, y: 1720, s: 0.75 };
+function hAbs(o, h) { return [o.x + h[0] * o.s, o.y + h[1] * o.s]; }
+const talk = t => ['open', 'smile', 'o', 'grin', 'open', 'flat'][Math.floor(t * 7) % 6];
+function boxN(x, y, s, lid = 0) { box(x, y, s, 0, 'NAVIDAD'); if (lid > 0) { ctx.save(); ctx.translate(x - 170 * s, y - 150 * s); ctx.rotate(-lid * 1.9); roundRect(0, -14 * s, 340 * s, 28 * s, 6); fillLine('#C99456', 6); ctx.restore(); } }
+
+window.draw = function (t) {
+  if (t < T.flash) sOpen(t);
+  else if (t < T.pull) sFlash(t);
+  else if (t < T.later) sPull(t);
+  else if (t < T.plug) sLater(t);
+  else if (t < T.check) sPlug(t);
+  else if (t < T.cat) sCheck(t);
+  else if (t < T.wrap) sCat(t);
+  else if (t < T.jan) sWrap(t);
+  else sJan(t);
+  ctx = MAINCTX; ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (t > T.check + 0.6 && t < T.check + 4.4) bigCount(540, 560, String(Math.min(150, 1 + Math.floor(seg(t, T.check + 0.6, T.check + 4.2) * 149.99))) + '/150', '#FFD23F', 100);
+  caption2('2 de diciembre:\ntoca poner las *luces*', t, -1.5, 2.7);
+  caption2('«Las guardé *bien*\nel año pasado»', t, 2.8, 5.3);
+  caption2('Enero:\n«ya lo *desenredaré*»', t, T.flash + 0.1, T.pull - 0.1);
+  caption2('Desenredando…', t, T.pull + 0.1, T.later - 0.1);
+  caption2('*Tres* *horas* después', t, T.later + 0.1, T.plug - 0.1);
+  caption2('Una bombilla *fundida*\nlas apaga *todas*', t, T.plug + 1.6, T.check - 0.1);
+  caption2('Una por *una*…', t, T.check + 0.1, T.check + 4.4);
+  caption2('La *última*,\nclaro', t, T.check + 4.5, T.cat - 0.1);
+  caption2('Y entonces…\nllega *el* *gato*', t, T.cat + 0.1, T.wrap - 0.1);
+  caption2('Bueno…\n*decorado* *está*', t, T.wrap + 0.3, T.jan - 0.1);
+  caption2('Enero:\n«ya lo *desenredaré*»', t, T.jan + 0.1, T.end + 0.2);
+  advBadge(2, t);
+  grain(t, 0.045);
+  for (const c of [T.flash, T.pull, T.later, T.plug, T.check, T.cat, T.wrap, T.jan]) whip(t, c);
+};
+// ---------- 0-5,4 s: sale la bola de la caja
+function sOpen(t) {
+  setCam(camLerp({ x: 560, y: 1250, z: 1.12 }, { x: 520, y: 1180, z: 1.3 }, seg(t, 2.6, 4.0)));
+  const o = PACO(); o.t = t;
+  const fly = seg(t, 0.35, 1.15), ballX = lerp(BOX.x, o.x + 20, fly), ballY = lerp(BOX.y - 120, o.y - 900, easeOut(fly)) - Math.sin(fly * Math.PI) * 260;
+  const held = t > 1.15, bob = held ? Math.sin(t * 3) * 6 : 0;
+  if (t < 0.35) Object.assign(o, { lean: 0.12, handR: loc(o, BOX.x - 60, BOX.y - 140), poseR: 'grab', handL: loc(o, BOX.x - 120, BOX.y - 130), poseL: 'grab', face: { mouth: 'smile', eyes: 'happy', look: [0.8, 0.6], t } });
+  else if (!held) Object.assign(o, { lean: -0.05, handR: [180, -640], poseR: 'open', handL: [-180, -640], poseL: 'open', face: { mouth: 'o', eyes: 'wide', look: [0.5, -0.8], brow: { raise: 1 }, t } });
+  else Object.assign(o, { sq: 0.04 * Math.sin(t * 3), handR: [150, -830 + bob], poseR: 'grab', handL: [-130, -830 + bob], poseL: 'grab',
+    face: t < 2.8 ? { mouth: 'scream', eyes: 'wide', look: [0.1, -0.9], brow: { raise: 1 }, sweat: t * 2, t } : { mouth: 'wobble', eyes: 'half', look: [0.9, 0], brow: { angry: 0.3 }, sweat: t * 2, t } });
+  compose(t, OPT({
+    bg: () => xmasLivingBG(1),
+    ch: tt => { xmasTree(TREE.x, TREE.y, TREE.s, { t }); boxN(BOX.x, BOX.y, BOX.s, seg(t, 0.2, 0.45)); paco(o);
+      lightBall(held ? o.x + 10 * o.s : ballX, held ? o.y - 1010 * o.s + bob : ballY, 170, t, { rot: t * (held ? 0.2 : 3) }); },
+    over: tt => { if (t > 0.35 && t < 1.3) boom('¡BOING!', BOX.x + 120, BOX.y - 380, 66, '#FFFFFF', '#2E8B57', t, 0.35, 0.12, 1.0);
+      if (t > 1.2 && t < 2.6) { const [x, y, R] = headPos(o); surprise(x, y - R * 0.2, R * 1.5, t, 1.2, 10); } },
+  }));
+}
+// ---------- 5,4-9,4 s: flashback de enero (sepia)
+function sFlash(t) {
+  const lt = t - T.flash;
+  setCam(camLerp({ x: 560, y: 1250, z: 1.15 }, { x: 580, y: 1260, z: 1.25 }, seg(lt, 0, 4)));
+  const o = PACO(); o.t = t; o.x = 430;
+  const stomp = Math.abs(Math.sin(lt * 5)) * (lt < 2.8 ? 1 : 0), lid = seg(lt, 2.9, 3.2);
+  Object.assign(o, { lean: 0.05, footR: [150 + stomp * 20, -60 - stomp * 140], handR: [210, -560], poseR: 'open', handL: [-200, -600], poseL: 'open',
+    face: lt < 2.9 ? { mouth: 'grin', eyes: 'happy', look: [0.8, 0.5], t } : { mouth: 'smirk', eyes: 'half', look: [-0.6, 0], t } });
+  compose(t, OPT({
+    bg: () => xmasLivingBG(0, 1), grade: SEPIA, bloom: 0.15, vig: 0.6,
+    ch: tt => { xmasTree(TREE.x + 60, TREE.y, TREE.s, { t, lights: 0.3, star: true }); boxN(BOX.x + 20, BOX.y, BOX.s, lt < 2.9 ? 1 : 1 - lid);
+      if (lt < 2.9) lightBall(BOX.x + 20, BOX.y - 140 + stomp * 40, 150 - stomp * 20, t, { rot: lt }); paco(o); },
+    over: tt => { if (lt > 0.3 && lt < 2.8 && Math.sin(lt * 5) > 0.7) boom('¡CHAF!', BOX.x + 160, BOX.y - 330, 52, '#FFFFFF', '#8A5A2A', t, t - 0.05, -0.1, 0.3);
+      if (lt > 2.95) boom('¡PAM!', BOX.x + 60, BOX.y - 300, 64, '#FFFFFF', '#8A5A2A', t, T.flash + 2.95, 0.1, 0.9); },
+  }));
+}
+// ---------- 9,4-12,6 s: desenredando: el cable le envuelve
+function sPull(t) {
+  const lt = t - T.pull;
+  setCam(camLerp({ x: 500, y: 1200, z: 1.35 }, { x: 480, y: 1180, z: 1.5 }, seg(lt, 0, 3.2)));
+  shakeCam(t, 3);
+  const o = PACO(); o.t = t;
+  const tug = Math.sin(lt * 7);
+  Object.assign(o, { lean: tug * 0.06, handR: [200 + tug * 40, -640], poseR: 'grab', handL: [-120, -560 - tug * 40], poseL: 'grab',
+    face: { mouth: lt < 1.6 ? 'flat' : 'wobble', eyes: lt < 1.6 ? 'half' : 'wide', look: [0.6, 0.3], brow: { angry: 0.7 }, sweat: t * 3, t } });
+  compose(t, OPT({
+    bg: () => { xmasLivingBG(1); wallClock(300, 900, 70, 17 + Math.floor(lt * 0.9), Math.floor(lt * 60) % 60); },
+    ch: tt => { xmasTree(TREE.x, TREE.y, TREE.s, { t }); boxN(BOX.x, BOX.y, BOX.s, 1); paco(o); wrapLights(o, seg(lt, 0.3, 2.8), t, 0);
+      lightBall(BOX.x + 40, BOX.y - 260, 130 * (1 - seg(lt, 0, 3) * 0.4), t, { rot: lt * 2 }); },
+    over: tt => { const [x, y, R] = headPos(o); if (lt > 1.6) angerVein(x + R * 0.6, y - R * 0.7, 0.8, t); motionArcs(x, y, R * 1.6, -0.5, 0.5, 0.6); },
+  }));
+}
+// ---------- 12,6-16 s: tres horas después, árbol con luces
+function sLater(t) {
+  const lt = t - T.later;
+  setCam(camLerp({ x: 600, y: 1200, z: 1.08 }, { x: 600, y: 1190, z: 1.14 }, seg(lt, 0, 3.4)));
+  const o = PACO(); o.t = t; o.x = lerp(380, 470, seg(lt, 1.8, 3.2));
+  const walk = lt > 1.8 && lt < 3.2;
+  Object.assign(o, { footL: walk ? [-58 + Math.sin(t * 10) * 30, -Math.max(0, Math.sin(t * 10)) * 30] : undefined, footR: walk ? [58 - Math.sin(t * 10) * 30, -Math.max(0, -Math.sin(t * 10)) * 30] : undefined,
+    handR: [190, -420], poseR: 'grab', handL: lt < 1.8 ? [-230, -720] : [-160, -420], poseL: lt < 1.8 ? 'thumb' : 'open',
+    face: { mouth: 'grin', eyes: lt < 1.8 ? 'happy' : 'open', look: [0.6, 0.6], t } });
+  compose(t, OPT({
+    bg: () => { xmasLivingBG(1); wallClock(300, 900, 70, 20, 40); },
+    ch: tt => { xmasTree(TREE.x, TREE.y, TREE.s, { t, lights: 1, star: true }); paco(o); eyeBags(o, 1); beard(o, 0.15);
+      const hp = hAbs(o, o.handR); plugHead(hp[0] + 6, hp[1] + 30, 1); ctx.strokeStyle = '#1F4D2A'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(hp[0] + 6, hp[1] + 60); ctx.quadraticCurveTo(hp[0] + 120, TREE.y + 60, TREE.x - 120, TREE.y - 200); ctx.stroke(); },
+    over: tt => { if (lt < 1.8) sparkles(t, TREE.x, TREE.y - 450, 6, 260); },
+  }));
+}
+// ---------- 16-20,6 s: lo enchufa… y nada
+function sPlug(t) {
+  const lt = t - T.plug;
+  if (lt < 1.4) { // primer plano del enchufe
+    setCam({ x: 505, y: 1400, z: 3.0 });
+    const p = seg(lt, 0.2, 0.7);
+    compose(t, OPT({ bg: () => xmasLivingBG(1), dof: 0,
+      ch: tt => { const px = lerp(420, 505, p), py = 1400; ctx.strokeStyle = '#1F4D2A'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(px - 30, py + 40); ctx.quadraticCurveTo(px - 140, py + 60, px - 260, py + 140); ctx.stroke();
+        plugHead(px, py, 1, -Math.PI / 2); hdHand2(px - 75, py + 4, 0, SK, 46, 'grab', 1); },
+      over: tt => { if (lt > 0.7) boom('clic', 560, 1330, 34, '#FFFFFF', '#2F8FD6', t, T.plug + 0.7, 0.1, 0.7); } }));
+    return;
+  }
+  setCam(camLerp({ x: 620, y: 1180, z: 1.15 }, { x: 640, y: 1150, z: 1.3 }, seg(lt, 1.4, 4.6)));
+  const o = PACO(); o.t = t; o.x = 380;
+  Object.assign(o, { handR: [160, -470], poseR: 'open', handL: [-160, -470], poseL: 'open',
+    face: lt < 2.6 ? { mouth: 'grin', eyes: 'wide', look: [0.9, -0.3], t } : { mouth: 'flat', eyes: 'half', look: [0.9, -0.2], brow: { raise: 0.2 }, t } });
+  compose(t, OPT({
+    bg: () => xmasLivingBG(1),
+    ch: tt => { xmasTree(TREE.x, TREE.y, TREE.s, { t, lights: 1, star: true, on: 0 }); paco(o); eyeBags(o, 1); },
+    over: tt => { if (lt > 2.6) { const [x, y, R] = headPos(o); gloom(x, y, R, seg(lt, 2.6, 3.2)); } if (lt > 1.6 && lt < 2.6) qmarks(t, TREE.x, TREE.y - 900, 3); },
+  }));
+}
+// ---------- 20,6-27,4 s: bombilla a bombilla
+function sCheck(t) {
+  const lt = t - T.check;
+  const o = PACO(); o.t = t; o.x = 560;
+  const on = lt > 5.6 ? 1 : 0;
+  if (lt < 5.6) setCam(camLerp({ x: 700, y: 1250, z: 1.5 }, { x: 720, y: 1200, z: 1.7 }, seg(lt, 0, 5.6)));
+  else setCam(camLerp({ x: 640, y: 1150, z: 1.25 }, { x: 620, y: 1130, z: 1.15 }, seg(lt, 5.6, 6.8)));
+  const pts = treeLightPts(), idx = lt < 4.4 ? Math.floor(seg(lt, 0.4, 4.2) * 26) * 2 : pts.length - 2;
+  const tp = pts[Math.min(idx, pts.length - 1)], tgt = [TREE.x + tp[0] * TREE.s, TREE.y + tp[1] * TREE.s];
+  if (!on) Object.assign(o, { lean: 0.05, handR: loc(o, tgt[0] - 10, tgt[1] + 20), poseR: 'grab', handL: [-150, -480], poseL: 'open',
+    face: lt < 4.4 ? { mouth: 'flat', eyes: 'half', look: [0.9, -0.3], sweat: t * 2, t } : { mouth: 'smirk', eyes: 'wide', look: [0.9, -0.4], brow: { angry: 0.5 }, t } });
+  else Object.assign(o, { handR: [230, -760], poseR: 'open', handL: [-230, -760], poseL: 'open', footL: [-90, -Math.abs(Math.sin(t * 8)) * 30], face: { mouth: 'grin', eyes: 'happy', t } });
+  compose(t, OPT({
+    bg: () => xmasLivingBG(1),
+    light: on ? [{ x: TREE.x, y: TREE.y - 450, r: 700, col: 'rgba(255,200,120,A)', a: 0.35 }] : null,
+    ch: tt => { xmasTree(TREE.x, TREE.y, TREE.s, { t, lights: 1, star: true, on, blink: on }); paco(o); eyeBags(o, 1); if (on && lt > 6.0) starEyes(o, t); },
+    over: tt => { if (lt > 4.4 && lt < 5.6) { ctx.save(); ctx.strokeStyle = '#FFD23F'; ctx.lineWidth = 7; ell(tgt[0], tgt[1] + 8, 40, 40); ctx.stroke(); ctx.restore(); surprise(tgt[0], tgt[1], 50, t, T.check + 4.4, 8); }
+      if (on) { boom('¡TACHÁN!', 560, 760, 70, '#FFFFFF', '#E8473A', t, T.check + 5.65, -0.08, 1.4); sparkles(t, TREE.x, TREE.y - 500, 8, 300); } },
+  }));
+}
+// ---------- 27,4-32 s: el gato se lanza al árbol
+function sCat(t) {
+  const lt = t - T.cat;
+  setCam(camLerp({ x: 620, y: 1180, z: 1.12 }, { x: 560, y: 1200, z: 1.2 }, seg(lt, 2.0, 3.2)));
+  const fall = seg(lt, 2.2, 3.1), tilt = -easeIn(fall) * 1.3 + (lt > 1.4 && lt < 2.2 ? Math.sin(lt * 40) * 0.03 : 0);
+  if (lt > 3.1 && lt < 3.7) shakeCam(t, 16 * (1 - seg(lt, 3.1, 3.7)));
+  const o = PACO(); o.t = t; o.x = 520;
+  const hit = lt > 3.05;
+  Object.assign(o, hit ? { sq: 0.1, handR: [220, -640], poseR: 'open', handL: [-220, -640], poseL: 'open', face: { mouth: 'scream', eyes: 'closed', t } }
+    : { handR: [160, -470], poseR: 'open', handL: [-160, -470], poseL: 'open', face: lt < 1.0 ? { mouth: 'grin', eyes: 'happy', t } : { mouth: 'o', eyes: 'wide', look: [0.9, -0.3], brow: { raise: 1 }, t } });
+  const cx = lerp(1250, TREE.x + 40, seg(lt, 0.3, 1.2)), cy = TREE.y - 120 - Math.sin(seg(lt, 0.9, 1.4) * Math.PI) * 300 - (lt > 1.4 ? 300 : 0);
+  compose(t, OPT({
+    bg: () => xmasLivingBG(1),
+    light: [{ x: TREE.x, y: TREE.y - 450, r: 700, col: 'rgba(255,200,120,A)', a: 0.3 * (1 - fall) }],
+    ch: tt => { paco(o); if (hit) wrapLights(o, 1, t, 1);
+      if (!hit) xmasTree(TREE.x, TREE.y, TREE.s, { t, lights: 1, star: true, on: 1, blink: 1, tilt });
+      else xmasTree(TREE.x - 40, TREE.y + 40, TREE.s, { t, lights: 1, star: false, on: 1, blink: 1, tilt: -1.3 });
+      if (lt < 1.4) hdCat({ x: cx, y: cy, s: 0.5, dir: -1, t, pose: lt < 0.9 ? 'walk' : 'stand', look: [-1, -0.3], eyes: 'wide' });
+      else if (!hit) { catHead(TREE.x + 10 + Math.sin(lt * 12) * 20, TREE.y - 560, 0.5, { t, look: [-1, 0], eyes: 'happy' }); }
+      if (hit) { star5(headPos(o)[0], headPos(o)[1] - headPos(o)[2] * 1.2, 60, '#FFD23F', 0.3); hdCat({ x: o.x + 260, y: 1820, s: 0.45, dir: -1, t, look: [-1, -0.4], eyes: 'happy' }); } },
+    over: tt => { if (lt > 0.9 && lt < 1.8) boom('¡MIAU!', TREE.x + 60, TREE.y - 820, 56, '#FFFFFF', '#E8473A', t, T.cat + 0.95, 0.15, 0.9);
+      if (hit) boom('¡CRASH!', 540, 900, 84, '#FFFFFF', '#E8473A', t, T.cat + 3.1, -0.1, 1.3); },
+  }));
+}
+// ---------- 32-35,2 s: Paco envuelto en luces
+function sWrap(t) {
+  const lt = t - T.wrap;
+  setCam(camLerp({ x: 520, y: 1180, z: 1.4 }, { x: 500, y: 1160, z: 1.55 }, seg(lt, 0, 3.2)));
+  const o = PACO(); o.t = t; o.x = 480;
+  Object.assign(o, { handR: [120, -430], poseR: 'open', handL: [-120, -430], poseL: 'open', face: { mouth: 'wobble', eyes: 'half', look: [0, 0.1], brow: { raise: 0.3 }, t } });
+  compose(t, OPT({
+    bg: () => xmasLivingBG(1),
+    light: [{ x: 480, y: 1300, r: 600, col: 'rgba(255,200,120,A)', a: 0.3 }],
+    ch: tt => { xmasTree(TREE.x - 40, TREE.y + 40, TREE.s, { t, lights: 0.4, on: 0, tilt: -1.3 }); paco(o); wrapLights(o, 1, t, 1); const [x, y, R] = headPos(o); star5(x, y - R * 1.15, 60, '#FFD23F', 0.3 + Math.sin(t * 3) * 0.05);
+      hdCat({ x: 760, y: 1820, s: 0.45, dir: -1, t, look: [-1, -0.4], eyes: lt > 1.5 ? 'happy' : 'open', mouth: 'smug' }); },
+    over: tt => {},
+  }));
+}
+// ---------- 35,2-38 s: enero otra vez (sepia), bucle con el principio
+function sJan(t) {
+  const lt = t - T.jan;
+  setCam(camLerp({ x: 560, y: 1250, z: 1.15 }, { x: 580, y: 1260, z: 1.25 }, seg(lt, 0, 2.8)));
+  const o = PACO(); o.t = t; o.x = 430;
+  const stomp = Math.abs(Math.sin(lt * 5));
+  Object.assign(o, { lean: 0.05, footR: [150 + stomp * 20, -60 - stomp * 140], handR: [210, -560], poseR: 'open', handL: [-200, -600], poseL: 'open', face: { mouth: 'grin', eyes: 'happy', look: [0.8, 0.5], t } });
+  compose(t, OPT({
+    bg: () => xmasLivingBG(0, 1), grade: SEPIA, bloom: 0.15, vig: 0.6,
+    ch: tt => { boxN(BOX.x + 20, BOX.y, BOX.s, 1); lightBall(BOX.x + 20, BOX.y - 140 + stomp * 40, 150 - stomp * 20, t, { rot: lt });
+      catHead(BOX.x + 40, BOX.y - 210 + stomp * 40, 0.42, { t, look: [-1, -0.3], eyes: 'wide', ears: 1 }); paco(o); },
+    over: tt => { if (Math.sin(lt * 5) > 0.7) boom('¡CHAF!', BOX.x + 170, BOX.y - 340, 52, '#FFFFFF', '#8A5A2A', t, t - 0.05, -0.1, 0.3);
+      if (lt > 0.6) boom('¡MIAU!', BOX.x + 190, BOX.y - 470, 46, '#FFFFFF', '#E8473A', t, T.jan + 0.6, 0.12, 1.2); },
+  }));
+}
+</script></body></html>
