@@ -1,0 +1,273 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:"Fredoka";src:url("Fredoka.ttf")}html,body{margin:0;padding:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="common.js"></script><script src="hd.js"></script><script src="fx.js"></script><script src="body2.js"></script><script src="cel.js"></script><script src="props14.js"></script><script src="lib.js"></script><script src="arms.js"></script><script src="anim.js"></script><script src="p20.js"></script><script src="p25.js"></script>
+<script>
+// Reel 25: El calendario de Adviento (39,5 s). Sin título ni iris: rótulo en t = 0.
+const T = { cu2: 5.6, fish: 10.0, binge: 12.6, empty: 19.5, enter: 24.0, back: 27.2, shock: 29.0, cat: 34.5, end: 39.5 };
+const WARM = { top: '#FFE0B0', bot: '#C06A5A', a: 0.22 };
+const OPT = o => Object.assign({ dof: 3, grade: WARM, rim: { col: '#FFE6B5', a: 0.5 }, bloom: 0.22, vig: 0.36 }, o);
+const TOP = 1470;                       // tablero de la mesa
+const CAL = { x: 690, y: 1478, s: 0.95 };
+const PACO = () => ({ outfit: 'pacoCasa', x: 400, y: 1850, s: 0.95 });
+const CATP = { x: 955, y: 1492, s: 0.5 };
+function hAbs(o, h) { return [o.x + h[0] * o.s, o.y + h[1] * o.s]; }
+function dPos(n, c = CAL) { return advDoorPos(c.x, c.y, c.s, n); }
+function mouthPos(o) { const [x, y, R] = headPos(o); return [x + R * 0.1, y + R * 0.45]; }
+function clipAbove(fn, y = TOP + 4) { ctx.save(); ctx.beginPath(); ctx.rect(-600, -600, W + 1200, y + 600); ctx.clip(); fn(); ctx.restore(); }
+function crumbs(n, a = 1) { ctx.save(); ctx.globalAlpha = a; for (let i = 0; i < n; i++) { ell(560 + hash(i) * 380, TOP + 12 + hash(i + 3) * 26, 5 + hash(i + 8) * 4, 4); ctx.fillStyle = '#6B3A1E'; ctx.fill(); } ctx.restore(); }
+function greenFace(o, a) { if (a <= 0) return; const [x, y, R] = headPos(o); ctx.save(); ell(x, y, R * 1.02, R * 1.08); ctx.clip();
+  const g = ctx.createLinearGradient(0, y + R * 1.1, 0, y - R * 0.5); g.addColorStop(0, `rgba(90,190,80,${0.55 * a})`); g.addColorStop(1, 'rgba(90,190,80,0)'); ctx.fillStyle = g; ctx.fillRect(x - R * 1.2, y - R * 1.2, R * 2.4, R * 2.4); ctx.restore(); }
+// número de puertas abiertas durante el atracón
+function bingeCount(t) { return Math.min(24, 2 + Math.floor(seg(t, T.binge + 0.4, T.empty - 0.6) * 22.99)); }
+const range = (a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; };
+
+window.draw = function (t) {
+  if (t < T.cu2) sFirst(t);
+  else if (t < T.fish) sDoor2(t);
+  else if (t < T.binge) sFish(t);
+  else if (t < T.empty) sBinge(t);
+  else if (t < T.enter) sEmpty(t);
+  else if (t < T.back) sEnter(t);
+  else if (t < T.shock) sBack(t);
+  else if (t < T.cat) sShock(t);
+  else sCat(t);
+  ctx = MAINCTX; ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (t > T.binge + 0.4 && t < T.empty) bigCount(820, 640, String(bingeCount(t)) + '/24', '#FFD23F', 110);
+  caption2('1 de diciembre:\ncalendario de *Adviento*', t, -1.5, 2.6);
+  caption2('Una bolita.\n*Ni* *para* *un* *diente*', t, 2.7, 5.5);
+  caption2('Solo el *2*…\npara *probar*', t, 5.7, 8.6);
+  caption2('Sabe un poco\na *pescado*', t, 10.1, 12.5);
+  caption2('*Diez* minutos después…', t, 12.7, 15.3);
+  caption2('«Solo *uno* *más*»', t, 15.4, 19.4);
+  caption2('Me ha durado\n*un* *día*', t, 19.6, 23.9);
+  caption2('«Te he comprado\n*el* *tuyo*»', t, 24.2, 27.1);
+  caption2('«Ese era\nel *del* *gato*»', t, 27.3, 30.8);
+  caption2('Efectos\n*secundarios*', t, 32.2, 34.4);
+  caption2('Día 1:\n*empate*', t, 34.7, 39.6);
+  grain(t, 0.045);
+  for (const c of [T.cu2, T.fish, T.binge, T.empty, T.enter, T.back, T.shock, T.cat]) whip(t, c);
+};
+// ---------- 0-5,6 s: abre la primera puerta
+function sFirst(t) {
+  setCam(camLerp({ x: 640, y: 1190, z: 1.32 }, { x: 610, y: 1160, z: 1.45 }, seg(t, 1.0, 2.4)));
+  const o = PACO(); o.t = t;
+  const d1 = dPos(1), pop = seg(t, 0.45, 0.75), mp = mouthPos(Object.assign({}, o));
+  let hand, pose = 'point', ball = null, face;
+  if (t < 0.85) { hand = [lerp(d1[0] - 70, d1[0] + 4, seg(t, 0, 0.45)), d1[1] + 6]; face = { mouth: 'grin', eyes: 'happy', look: [0.6, 0], t }; }
+  else if (t < 2.8) { const p = seg(t, 0.9, 1.6); hand = [lerp(d1[0], mp[0] + 120, p), lerp(d1[1], mp[1] - 40, p)]; pose = 'grab'; ball = 'hand';
+    face = t < 1.5 ? { mouth: 'grin', eyes: 'happy', look: [0.6, 0], t } : { mouth: 'o', eyes: 'wide', look: [0.7, -0.2], brow: { raise: 1 }, t }; }
+  else if (t < 3.3) { const p = seg(t, 2.8, 3.15); hand = [lerp(mp[0] + 120, mp[0] + 30, p), lerp(mp[1] - 40, mp[1], p)]; pose = 'grab'; ball = p < 0.9 ? 'hand' : null; face = { mouth: 'open', eyes: 'open', look: [0.4, 0], t }; }
+  else { const p = seg(t, 3.3, 3.8); hand = [lerp(mp[0] + 30, 560, p), lerp(mp[1], TOP - 20, p)]; pose = 'open';
+    face = t < 4.3 ? { mouth: 'chew', eyes: 'closed', cheeks: 0.35 * Math.abs(Math.sin(t * 9)), t } : { mouth: 'flat', eyes: 'half', look: [0.6, 0.3], brow: { raise: 0.3 }, t }; }
+  Object.assign(o, { handR: loc(o, hand[0], hand[1]), poseR: pose, handL: loc(o, 250, TOP - 20), poseL: 'open', face });
+  const catO = { x: CATP.x, y: CATP.y, s: CATP.s, dir: -1, t, look: t < 0.9 ? [-0.6, 0] : [-0.9, -0.3], eyes: t > 0.6 && t < 1.4 ? 'wide' : 'open' };
+  compose(t, OPT({
+    bg: () => xmasKitchenBG(),
+    ch: tt => {
+      kitchenTable(TOP);
+      adventCal(CAL.x, CAL.y, CAL.s, { kind: 'gato', pop: t < 0.85 ? { n: 1, p: pop } : null, open: t >= 0.85 ? [1] : [], eaten: t >= 1.0 ? [1] : [] });
+      clipAbove(() => paco(o));
+      if (ball) { const hp = hAbs(o, o.handR); treatBall(hp[0] - 4, hp[1] - 24, 14 * CAL.s, true); }
+      hdCat(catO);
+    },
+    over: tt => {
+      if (t > 0.5 && t < 1.4) boom('¡POP!', d1[0] + 40, d1[1] - 150, 70, '#FFFFFF', '#2E8B57', t, 0.5, -0.1, 0.9);
+      if (t > 1.6 && t < 2.8) { const hp = hAbs(o, o.handR); ctx.save(); ctx.strokeStyle = '#FFD23F'; ctx.lineWidth = 6; ell(hp[0] - 4, hp[1] - 24, 34, 34); ctx.stroke(); ctx.restore(); surprise(hp[0] - 4, hp[1] - 24, 40, t, 1.6, 8); }
+      if (t > 4.3) { const [x, y, R] = headPos(o); gloom(x, y, R, seg(t, 4.3, 4.9)); }
+    },
+  }));
+}
+// ---------- 5,6-10 s: primer plano, la puerta 2
+function sDoor2(t) {
+  const lt = t - T.cu2;
+  setCam(camLerp({ x: 640, y: 1240, z: 2.05 }, { x: 610, y: 1220, z: 1.7 }, seg(lt, 3.0, 4.2)));
+  const o = PACO(); o.t = t;
+  const d2 = dPos(2), pop = seg(t, 7.9, 8.2), mp = mouthPos(o);
+  let hand, pose = 'point', ball = false;
+  if (t < 8.25) hand = [d2[0] + wv(t, 7, 22) * (1 - seg(t, 7.5, 7.9)) - 20 * (1 - seg(t, 7.6, 7.9)), d2[1] + 6 + wv(t, 5, 10) * (1 - seg(t, 7.5, 7.9))];
+  else { const p = seg(t, 8.3, 9.1); hand = [lerp(d2[0], mp[0] + 40, p), lerp(d2[1], mp[1], p)]; pose = 'grab'; ball = p < 0.95; }
+  const face = t < 8.2 ? { mouth: 'smirk', eyes: 'half', look: [0.8, 0.1], brow: { angry: 0.4 }, t } : t < 9.1 ? { mouth: 'open', eyes: 'happy', t } : { mouth: 'chew', eyes: 'closed', cheeks: 0.3 * Math.abs(Math.sin(t * 9)), t };
+  Object.assign(o, { handR: loc(o, hand[0], hand[1]), poseR: pose, handL: loc(o, 250, TOP - 20), face });
+  compose(t, OPT({
+    bg: () => xmasKitchenBG(), dof: 5,
+    ch: tt => {
+      kitchenTable(TOP);
+      adventCal(CAL.x, CAL.y, CAL.s, { kind: 'gato', open: t >= 8.2 ? [1, 2] : [1], eaten: t >= 8.35 ? [1, 2] : [1], pop: t < 8.2 && t > 7.9 ? { n: 2, p: pop } : null });
+      clipAbove(() => paco(o));
+      if (ball) { const hp = hAbs(o, o.handR); treatBall(hp[0] - 4, hp[1] - 24, 14 * CAL.s, true); }
+      hdCat({ x: CATP.x, y: CATP.y, s: CATP.s, dir: -1, t, look: [-1, 0.2], eyes: 'open' });
+    },
+    over: tt => { if (t > 7.95) boom('¡POP!', d2[0] + 70, d2[1] - 90, 46, '#FFFFFF', '#2E8B57', t, 7.95, 0.12, 0.8); },
+  }));
+}
+// ---------- 10-12,6 s: sabe a pescado
+function sFish(t) {
+  const lt = t - T.fish;
+  setCam(camLerp({ x: 650, y: 1180, z: 1.4 }, { x: 660, y: 1170, z: 1.5 }, seg(lt, 0, 2.6)));
+  const o = PACO(); o.t = t;
+  const shrug = t > 11.5;
+  Object.assign(o, shrug ? { handR: [250, -520], poseR: 'open', handL: [-250, -520], poseL: 'open', face: { mouth: 'smile', eyes: 'happy', t } }
+    : { handR: [150, -560], poseR: 'fist', handL: loc(o, 250, TOP - 20), face: { mouth: 'chew', eyes: 'half', look: [0.2, -0.9], cheeks: 0.25 * Math.abs(Math.sin(t * 7)), brow: { raise: 0.6 }, t } });
+  compose(t, OPT({
+    bg: () => xmasKitchenBG(),
+    ch: tt => {
+      kitchenTable(TOP);
+      adventCal(CAL.x, CAL.y, CAL.s, { kind: 'gato', open: [1, 2], eaten: [1, 2] });
+      clipAbove(() => paco(o));
+      hdCat({ x: CATP.x, y: CATP.y, s: CATP.s, dir: -1, t, look: [-1, 0], eyes: 'wide', ears: seg(t, 10.6, 11.0) });
+    },
+    over: tt => { if (!shrug) { const [x, y, R] = headPos(o); qmarks(t, x + R * 0.9, y - R * 0.9, 3); } alertMarks(CATP.x + 10, CATP.y - 300 * CATP.s - 20, 0.6, -1.57, t, 10.6); },
+  }));
+}
+// ---------- 12,6-19,5 s: el atracón
+function sBinge(t) {
+  const lt = t - T.binge;
+  setCam(camLerp({ x: 640, y: 1180, z: 1.35 }, { x: 630, y: 1160, z: 1.5 }, seg(lt, 0, 6.5)));
+  if (t > T.binge + 0.4) shakeCam(t, 3 + seg(lt, 0, 6) * 5);
+  const o = PACO(); o.t = t;
+  const cnt = bingeCount(t), mp = mouthPos(o);
+  // ciclo: cada puerta nueva, la mano va al calendario y vuelve a la boca
+  const per = (T.empty - 0.6 - (T.binge + 0.4)) / 22, ph = t < T.binge + 0.4 ? 0 : ((t - T.binge - 0.4) / per) % 1;
+  const dn = dPos(cnt), useR = cnt % 2 === 0;
+  const k = Math.sin(ph * Math.PI);
+  const hMove = [lerp(mp[0] + (useR ? 40 : -40), dn[0], k), lerp(mp[1], dn[1], k)];
+  const rest = useR ? loc(o, 250, TOP - 20) : loc(o, mp[0] + 50, mp[1] + 10);
+  Object.assign(o, { lean: wv(t, 9, 0.03),
+    handR: useR ? loc(o, hMove[0], hMove[1]) : loc(o, mp[0] + 60, mp[1] + 20), poseR: 'grab',
+    handL: !useR ? loc(o, Math.min(hMove[0], 560), hMove[1]) : [-200, -480], poseL: 'grab',
+    face: { mouth: 'chew', eyes: Math.floor(t * 2) % 3 === 0 ? 'happy' : 'wide', look: [0.7, 0], cheeks: 0.6 + 0.4 * Math.abs(Math.sin(t * 11)), t } });
+  const open = range(1, cnt), eaten = range(1, Math.max(2, cnt - (ph < 0.5 ? 1 : 0)));
+  compose(t, OPT({
+    bg: () => { xmasKitchenBG(); wallClock(700, 640, 70, 9 + Math.floor(seg(lt, 0, 6.5) * 10 / 60), Math.floor(seg(lt, 0, 6.5) * 10) % 60); },
+    ch: tt => {
+      kitchenTable(TOP); crumbs(Math.floor(cnt * 1.2));
+      adventCal(CAL.x, CAL.y, CAL.s, { kind: 'gato', open, eaten });
+      clipAbove(() => paco(o));
+      if (lt > 2.5) starEyes(o, t);
+      const stand = lt > 3.0;
+      hdCat({ x: CATP.x + (stand ? 15 : 0), y: CATP.y, s: CATP.s, dir: -1, t, pose: stand ? 'stand' : 'sit', look: [-1, 0], eyes: 'wide', ears: 1, mouth: stand ? 'hiss' : 'open' });
+    },
+    over: tt => {
+      speedLines(t, 540, 1100, 0.18);
+      if (lt > 3.0) { angerVein(CATP.x - 30, CATP.y - 210, 0.7, t); alertMarks(CATP.x + 20, CATP.y - 230, 0.6, -1.57, t, T.binge + 3.0); }
+      if (ph > 0.45 && ph < 0.6 && cnt > 2) boom('¡POP!', dn[0] + 60, dn[1] - 70, 40, '#FFFFFF', '#2E8B57', t, t - 0.05, (cnt % 3 - 1) * 0.2, 0.3);
+    },
+  }));
+}
+// ---------- 19,5-24 s: vacío
+function sEmpty(t) {
+  const lt = t - T.empty;
+  setCam(camLerp({ x: 620, y: 1200, z: 1.28 }, { x: 610, y: 1180, z: 1.38 }, seg(lt, 0, 4.5)));
+  const o = PACO(); o.t = t;
+  const guilty = lt > 2.2;
+  Object.assign(o, { belly: 0.7, lean: guilty ? 0 : -0.06, handR: guilty ? [120, -470] : [190, -420], poseR: 'open', handL: guilty ? [-120, -470] : [-200, -420], poseL: 'open',
+    face: guilty ? { mouth: 'wobble', eyes: 'wide', look: [0.8, 0.1], sweat: t * 2, brow: { raise: 1 }, t } : { mouth: 'grin', eyes: 'happy', cheeks: 0.25, blush: 0.4, t } });
+  compose(t, OPT({
+    bg: () => { xmasKitchenBG(); wallClock(700, 640, 70, 9, 10); },
+    ch: tt => {
+      kitchenTable(TOP); crumbs(30);
+      adventCal(CAL.x, CAL.y, CAL.s, { kind: 'gato', open: range(1, 24), eaten: range(1, 24) });
+      clipAbove(() => paco(o));
+      hdCat({ x: CATP.x + 15, y: CATP.y, s: CATP.s, dir: -1, t, pose: 'sit', look: [-1, 0.1], eyes: 'open', ears: 1, mouth: 'w' });
+    },
+    over: tt => { if (lt > 0.4 && lt < 1.6) boom('¡BURP!', 300, 900, 70, '#FFFFFF', '#7BD389', t, T.empty + 0.4, -0.15, 1.1); if (guilty) angerVein(CATP.x - 30, CATP.y - 200, 0.7, t); },
+  }));
+}
+// ---------- 24-27,2 s: llega la pareja con otro calendario
+const GIRL = () => ({ who: 'chica', outfit: 'chica', x: 150, y: 1760, s: 0.95 });
+function sEnter(t) {
+  const lt = t - T.enter;
+  setCam(camLerp({ x: 530, y: 1100, z: 1.0 }, { x: 525, y: 1090, z: 1.05 }, seg(lt, 0, 3)));
+  const o = PACO(); o.t = t;
+  Object.assign(o, { belly: 0.7, handR: [110, -470], poseR: 'open', handL: [-110, -470], poseL: 'open', face: { mouth: 'wobble', eyes: 'wide', look: [-0.9, -0.2], sweat: t * 2, t } });
+  const g = GIRL(); g.t = t; g.x = lerp(-250, 170, easeOut(prog(lt, 0, 0.7)));
+  const calH = [g.x + 150, 850];
+  Object.assign(g, { handR: loc(g, calH[0] - 10, calH[1] + 95), poseR: 'grab', handL: [-180, -480], face: { mouth: lt > 0.6 ? talk(t) : 'smile', eyes: 'happy', look: [1, 0], t } });
+  compose(t, OPT({
+    bg: () => xmasKitchenBG(),
+    ch: tt => {
+      kitchenTable(TOP); crumbs(30);
+      adventCal(CAL.x, CAL.y, CAL.s, { kind: 'gato', open: range(1, 24), eaten: range(1, 24) });
+      clipAbove(() => paco(o));
+      clipAbove(() => person(g));
+      adventCal(calH[0], calH[1] + 105, 0.5, { kind: 'choco', rot: -0.08 });
+      hdCat({ x: CATP.x + 15, y: CATP.y, s: CATP.s, dir: -1, t, look: [-1, 0.1], eyes: 'open', ears: 1 });
+    },
+    over: tt => { if (lt > 0.7) heartsPop(calH[0], calH[1] - 140, t, T.enter + 0.7, 4); },
+  }));
+}
+const talk = t => ['open', 'smile', 'o', 'grin', 'open', 'flat'][Math.floor(t * 7) % 6];
+// ---------- 27,2-29 s: la trasera de la caja
+function sBack(t) {
+  const lt = t - T.back;
+  setCam(camLerp({ x: 540, y: 1000, z: 1.0 }, { x: 540, y: 980, z: 1.12 }, seg(lt, 0, 1.8)));
+  compose(t, OPT({
+    bg: () => { ctx.fillStyle = '#2E8B57'; ctx.fillRect(-300, -300, W + 600, H + 600); halftone(-300, 0, W + 600, H, 'rgba(0,0,0,0.12)', 30); }, dof: 0,
+    ch: tt => {
+      catBoxBack(540, 1500, 2.3);
+      // dedo de ella señalando
+      hdArm([1250, 1500], [820 - 30 * seg(lt, 0.2, 0.5), 1040], -1, { k: 2.2, sleeve: '#8A5CF6', skin: '#F1C3A0', pose: 'point', side: -1, cuff: true });
+    },
+    over: tt => { boom('!', 230, 760, 140, '#FFFFFF', '#E8473A', t, T.back + 0.2, -0.15, 1.6); },
+  }));
+}
+// ---------- 29-34,5 s: primer plano de Paco, ¡MIAU!
+function sShock(t) {
+  const lt = t - T.shock;
+  setCam(camLerp({ x: 420, y: 1060, z: 1.95 }, { x: 420, y: 1040, z: 1.75 }, seg(lt, 2.4, 3.2)));
+  if (lt < 1.0) shakeCam(t, 12 * (1 - lt));
+  const hic = t > 31.7, hp = seg(t, 31.7, 31.85) * (1 - seg(t, 31.85, 32.1));
+  if (t > 31.7 && t < 32.1) shakeCam(t, 10);
+  const o = PACO(); o.t = t;
+  Object.assign(o, { belly: 0.7, sq: -0.06 * hp, handR: hic ? [110, -620] : [200, -700], poseR: 'open', handL: hic ? [-110, -620] : [-200, -700], poseL: 'open',
+    face: !hic ? { mouth: lt < 1.4 ? 'scream' : 'wobble', eyes: 'wide', look: [0, 0], brow: { raise: 1 }, sweat: t * 3, t } : { mouth: t < 32.4 ? 'o' : 'wobble', eyes: 'wide', look: [0, -0.6], brow: { raise: 1 }, t } });
+  compose(t, OPT({
+    bg: () => xmasKitchenBG(), dof: 4,
+    ch: tt => {
+      kitchenTable(TOP);
+      clipAbove(() => paco(o));
+      greenFace(o, seg(lt, 0.6, 1.6));
+      catEars(o, seg(t, 31.75, 31.95));
+    },
+    over: tt => {
+      if (lt < 1.4) { const [x, y] = headPos(o); shockBurst(x, y, 330, tt, '#FFE14D', 0.25 * (1 - seg(lt, 1.0, 1.4))); }
+      boom('¡MIAU!', 545, 895, 52, '#FFFFFF', '#E8473A', t, 31.75, -0.12, 1.6);
+    },
+  }));
+}
+// ---------- 34,5-39,5 s: la venganza del gato
+const CAL2 = { x: 690, y: 1478, s: 0.95 };
+function sCat(t) {
+  const lt = t - T.cat;
+  setCam(camLerp({ x: 640, y: 1180, z: 1.35 }, { x: 680, y: 1180, z: 1.45 }, seg(lt, 2.5, 4.5)));
+  const o = PACO(); o.t = t;
+  const d1 = dPos(1, CAL2);
+  const pop = seg(t, 36.0, 36.3), fly = seg(t, 36.5, 37.0);
+  const walking = t < 35.6, cx = walking ? lerp(1230, 960, seg(t, T.cat, 35.6)) : 960;
+  const catO = { x: cx, y: CATP.y, s: CATP.s, dir: -1, t, pose: walking ? 'walk' : 'sit', look: t > 37.0 ? [-1, -0.2] : [-0.8, -0.3], eyes: t > 37.0 && t < 37.8 ? 'happy' : 'open', mouth: t > 36.95 && t < 37.8 ? (Math.floor(t * 10) % 2 ? 'open' : 'w') : (t > 37.8 ? 'smug' : 'w') };
+  Object.assign(o, { belly: 0.7, handR: [150, -470], poseR: 'open', handL: [-150, -470], poseL: 'open',
+    face: t < 36.3 ? { mouth: 'o', eyes: 'wide', look: [0.8, 0.1], t } : t < 37.2 ? { mouth: 'scream', eyes: 'wide', look: [0.9, 0], brow: { raise: 1 }, t } : { mouth: 'wobble', eyes: 'teary', look: [0.9, 0], tears: t, t } });
+  compose(t, OPT({
+    bg: () => xmasKitchenBG(),
+    ch: tt => {
+      kitchenTable(TOP);
+      adventCal(CAL2.x, CAL2.y, CAL2.s, { kind: 'choco', open: t >= 36.3 ? [1] : [], eaten: t >= 36.5 ? [1] : [], pop: t > 36.0 && t < 36.3 ? { n: 1, p: pop } : null });
+      clipAbove(() => paco(o)); catEars(o, 1);
+      // pata del gato hacia la puerta 1
+      const pawP = seg(t, 35.7, 36.1) * (1 - seg(t, 36.3, 36.6));
+      if (pawP > 0) { const sx = cx - 60, sy = CATP.y - 90, ex = lerp(sx, d1[0] + 20, pawP), ey = lerp(sy, d1[1] + 10, pawP);
+        ctx.save(); capsule(sx, sy, 15, ex, ey, 12); fillLine(rgrad(ex, ey, 30, CAT.fur), 5); ell(ex, ey, 15, 12); fillLine(CAT.light, 4); ctx.restore(); }
+      hdCat(catO);
+      if (t > 36.5 && t < 37.0) { const [hx, hy] = [cx - 30, CATP.y - 160]; treatBall(lerp(d1[0], hx, fly), lerp(d1[1], hy, fly) - Math.sin(fly * Math.PI) * 140, 14, false); }
+    },
+    over: tt => {
+      if (t > 36.0) boom('¡POP!', d1[0] - 20, d1[1] - 130, 60, '#FFFFFF', '#C8323C', t, 36.05, -0.1, 0.8);
+      if (t > 37.0 && t < 38.0) boom('ÑAM', cx + 30, CATP.y - 330, 50, '#FFFFFF', '#E8A23A', t, 37.0, 0.15, 0.9);
+      if (t > 37.2) { const [x, y, R] = headPos(o); gloom(x, y, R, seg(t, 37.2, 37.8)); }
+    },
+  }));
+}
+</script></body></html>
