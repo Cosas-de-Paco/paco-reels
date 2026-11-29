@@ -1,0 +1,157 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:"Fredoka";src:url("Fredoka.ttf")}html,body{margin:0;padding:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="common.js"></script><script src="hd.js"></script><script src="fx.js"></script><script src="body2.js"></script><script src="cel.js"></script><script src="props14.js"></script><script src="lib.js"></script><script src="arms.js"></script><script src="anim.js"></script><script src="p20.js"></script><script src="p25.js"></script><script src="adv.js"></script><script src="p27.js"></script>
+<script>
+// Reel 27: El polvorón (37,5 s). Adviento, día 3. Sin título ni iris: rótulo en t = 0.
+const T = { dry: 4.6, ring: 9.0, pick: 12.6, ask: 19.6, pof: 24.8, snow: 27.0, mama: 31.5, end: 37.5 };
+const WARM = { top: '#FFE0B0', bot: '#C06A5A', a: 0.22 };
+const OPT = o => Object.assign({ dof: 3, grade: WARM, rim: { col: '#FFE6B5', a: 0.5 }, bloom: 0.22, vig: 0.36 }, o);
+const TOP = 1470;
+const PACO = () => ({ outfit: 'pacoCasa', x: 400, y: 1850, s: 0.95 });
+const PH = { x: 800, y: 1300, s: 0.55 };
+function hAbs(o, h) { return [o.x + h[0] * o.s, o.y + h[1] * o.s]; }
+function mouthPos(o) { const [x, y, R] = headPos(o); return [x + R * 0.1, y + R * 0.45]; }
+function clipAbove(fn, y = TOP + 4) { ctx.save(); ctx.beginPath(); ctx.rect(-600, -600, W + 1200, y + 600); ctx.clip(); fn(); ctx.restore(); }
+const talk = t => ['open', 'smile', 'o', 'grin', 'open', 'flat'][Math.floor(t * 7) % 6];
+function crumbs(n) { for (let i = 0; i < n; i++) { ell(520 + hash(i) * 300, TOP + 14 + hash(i + 3) * 24, 5, 4); ctx.fillStyle = '#E8C890'; ctx.fill(); } }
+// cara de Paco con la boca llena
+const full = (t, o = {}) => Object.assign({ mouth: 'chew', eyes: 'open', cheeks: 1, t }, o);
+function whiteOver(a) { if (a <= 0) return; ctx.save(); ctx.globalCompositeOperation = 'source-atop'; ctx.globalAlpha = a; ctx.fillStyle = '#FBF8F0'; ctx.fillRect(-600, -600, W + 1200, H + 1200); ctx.restore(); }
+
+window.draw = function (t) {
+  if (t < T.dry) sEat(t);
+  else if (t < T.ring) sDry(t);
+  else if (t < T.pick) sRing(t);
+  else if (t < T.pof) sCall(t);
+  else if (t < T.snow) sPof(t);
+  else if (t < T.mama) sSnow(t);
+  else sMama(t);
+  ctx = MAINCTX; ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (t > T.pick && t < T.pof + 0.5) mamaVid(t, T.pick, t < T.ask ? { mouth: talk(t), eyes: 'open', look: [-0.3, 0], brow: { raise: 0.6 }, t } : { mouth: talk(t), eyes: 'half', look: [-0.3, 0], brow: { angry: 0.6 }, t });
+  if (t > T.snow && t < T.mama) mamaVid(t, T.snow - 0.5, { mouth: t < 28.6 ? 'o' : talk(t), eyes: t < 28.6 ? 'wide' : 'half', look: [-0.2, 0], brow: { raise: 1 }, t }, 1 - seg(t, T.snow, T.snow + 1.6) * 0.6);
+  caption2('3 de diciembre:\nprimer *polvorón*', t, -1.5, 2.6);
+  caption2('*Entero*.\nDe un bocado', t, 2.7, 4.5);
+  caption2('Se *seca*…\nse *seca*…', t, T.dry + 0.1, T.ring - 0.1);
+  caption2('Y llama *mamá*.\nPor *videollamada*', t, T.ring + 0.1, T.pick - 0.1);
+  caption2('«¿Hijo?\n¿Me *oyes*?»', t, T.pick + 0.3, 15.9);
+  caption2('Mmmf…\n*mmmf*', t, 16.0, T.ask - 0.1);
+  caption2('«¿Vienes en *Nochebuena*?\n¿Sí o no?»', t, T.ask + 0.1, T.pof - 0.1);
+  caption2('Intenta decir *sí*', t, T.pof + 0.05, T.snow - 0.1);
+  caption2('«Hijo, se te ve\n*nevado*»', t, T.snow + 1.4, T.mama - 0.1);
+  caption2('«Bueno, te dejo,\nque me como *uno*»', t, T.mama + 0.1, 34.2);
+  caption2('De tal *palo*…', t, 34.3, T.end + 0.2);
+  advBadge(3, t);
+  grain(t, 0.045);
+  for (const c of [T.dry, T.ring, T.pick, T.pof, T.snow, T.mama]) whip(t, c);
+};
+// ---------- 0-4,6 s: se lo mete entero
+function sEat(t) {
+  setCam(camLerp({ x: 600, y: 1200, z: 1.32 }, { x: 560, y: 1160, z: 1.48 }, seg(t, 1.2, 3.0)));
+  const o = PACO(); o.t = t; const mp = mouthPos(o);
+  const p = 0.3 + 0.7 * seg(t, 0, 0.75), inMouth = t > 0.75; o.puff = Math.min(1, seg(t, 0.75, 0.95));
+  const hand = inMouth ? [lerp(mp[0] + 40, 600, seg(t, 0.85, 1.3)), lerp(mp[1], TOP - 20, seg(t, 0.85, 1.3))] : [lerp(760, mp[0] + 40, p), lerp(TOP - 60, mp[1], p)];
+  Object.assign(o, { handR: loc(o, hand[0], hand[1]), poseR: inMouth ? 'open' : 'grab', handL: loc(o, 250, TOP - 20), poseL: 'open',
+    face: !inMouth ? { mouth: 'open', eyes: 'happy', look: [0.6, 0.3], t } : full(t, { eyes: t < 2.6 ? 'happy' : 'open', look: [0.3, 0], cheeks: Math.min(1, seg(t, 0.75, 0.95)) }) });
+  compose(t, OPT({
+    bg: () => xmasKitchenBG(),
+    ch: tt => { kitchenTable(TOP); tray(780, TOP + 10, 0.9, 5); mug(950, TOP + 10, 0.8, '#C8323C'); clipAbove(() => { paco(o); puffCheeks(o, o.puff || 0); });
+      if (!inMouth) { const hp = hAbs(o, o.handR); polvoron(hp[0] - 10, hp[1] - 30, 0.75, -0.2); } },
+    over: tt => { if (t > 0.75) { boom('¡ÑAM!', 640, 900, 70, '#FFFFFF', '#E8A23A', t, 0.75, 0.12, 1.1); flourPuffs(mp[0] + 30, mp[1], t, 0.8, 6); } },
+  }));
+}
+// ---------- 4,6-9 s: primer plano, se seca; el vaso vacío
+function sDry(t) {
+  const lt = t - T.dry;
+  setCam(camLerp({ x: 520, y: 1130, z: 2.0 }, { x: 520, y: 1110, z: 2.25 }, seg(lt, 0, 4.4)));
+  const o = PACO(); o.t = t;
+  o.puff = 1; const grab = lt > 2.0, tilt = seg(lt, 2.4, 3.0);
+  const mugP = grab ? [lerp(950, 600, seg(lt, 2.0, 2.4)), lerp(TOP + 10, 1080, seg(lt, 2.0, 2.4))] : [950, TOP + 10];
+  Object.assign(o, { handR: grab ? loc(o, mugP[0] - 40, mugP[1] - 60) : loc(o, 640, TOP - 20), poseR: grab ? 'grab' : 'open', handL: loc(o, 250, TOP - 20), poseL: 'open',
+    face: full(t, { mouth: 'chew', eyes: lt > 3.1 ? 'teary' : 'half', tears: lt > 3.1 ? t : 0, sweat: t * 2, look: lt > 2.6 ? [0.5, -0.6] : [0, 0], brow: { raise: 0.6 }, cheeks: 1 }) });
+  compose(t, OPT({
+    bg: () => xmasKitchenBG(), dof: 5,
+    ch: tt => { kitchenTable(TOP); tray(780, TOP + 10, 0.9, 5); clipAbove(() => { paco(o); puffCheeks(o, o.puff || 0); });
+      ctx.save(); ctx.translate(mugP[0], mugP[1]); ctx.rotate(-tilt * 2.2); mug(0, 0, 0.8, '#C8323C'); ctx.restore(); },
+    over: tt => { const [x, y, R] = headPos(o); for (let i = 0; i < 6; i++) { const pp = (t * 0.6 + hash(i)) % 1; ctx.fillStyle = `rgba(250,246,236,${1 - pp})`; ell(x - R + hash(i + 3) * R * 2, y + R * 0.6 + pp * 200, 6, 6); ctx.fill(); }
+      if (lt > 3.0) { boom('vacío', mugP[0] - 170, mugP[1] - 160, 40, '#FFFFFF', '#5A5A66', t, T.dry + 3.0, 0.15, 1.2); } },
+  }));
+}
+// ---------- 9-12,6 s: suena el móvil: MAMÁ
+function sRing(t) {
+  const lt = t - T.ring;
+  setCam(camLerp({ x: 600, y: 1150, z: 1.25 }, { x: 640, y: 1150, z: 1.4 }, seg(lt, 0, 3.6)));
+  const o = PACO(); o.t = t;
+  const press = lt > 2.6; o.puff = 1;
+  Object.assign(o, { handR: press ? loc(o, PH.x + 38, PH.y + 110) : [210, -660], poseR: press ? 'point' : 'open', handL: [-210, -660], poseL: 'open',
+    face: full(t, { mouth: 'chew', eyes: 'wide', look: [0.9, 0.1], sweat: t * 3, brow: { raise: 1 }, cheeks: 1 }) });
+  compose(t, OPT({
+    bg: () => xmasKitchenBG(),
+    ch: tt => { kitchenTable(TOP); tray(560, TOP + 10, 0.7, 4); clipAbove(() => { paco(o); puffCheeks(o, o.puff || 0); }); callPhone(PH.x, PH.y, PH.s, t, press ? 0 : 1); },
+    over: tt => { boom('RIIING', PH.x, PH.y - 240, 52, '#FFFFFF', '#5A3FB8', t, T.ring + 0.1, 0.1, 2.4); const [x, y, R] = headPos(o); if (lt > 0.4) alertMarks(x, y - R * 1.15, 0.8, -1.57, t, T.ring + 0.4); },
+  }));
+}
+// ---------- 12,6-24,8 s: la videollamada
+function sCall(t) {
+  const lt = t - T.pick;
+  setCam(camLerp({ x: 470, y: 1180, z: 1.45 }, { x: 470, y: 1160, z: 1.6 }, seg(lt, 0, 12)));
+  const o = PACO(); o.t = t;
+  o.puff = 1; const nod = t > T.ask + 1.0 ? Math.sin(t * 14) * 0.07 : 0;
+  Object.assign(o, { lean: nod, handR: t > T.ask + 1.0 ? [200, -760] : [190, -440], poseR: t > T.ask + 1.0 ? 'thumb' : 'open', handL: [-190, -440], poseL: 'open',
+    face: full(t, { mouth: t > 16 && t < T.ask ? (Math.floor(t * 4) % 2 ? 'chew' : 'o') : 'chew', eyes: t > T.ask ? 'wide' : 'half', look: [0.8, -0.5], sweat: t * 2, brow: { raise: 0.8 }, cheeks: 1 }) });
+  compose(t, OPT({
+    bg: () => xmasKitchenBG(), dof: 4,
+    ch: tt => { kitchenTable(TOP); clipAbove(() => { paco(o); puffCheeks(o, o.puff || 0); }); },
+    over: tt => { const mp = mouthPos(o); for (const k of [16.2, 17.2, 18.3]) flourPuffs(mp[0] + 20, mp[1], t, k, 4, 0.7);
+      if (t > T.ask + 1.0) { const [x, y, R] = headPos(o); motionArcs(x, y, R * 1.4, -1.2, -0.4, 0.7); } },
+  }));
+}
+// ---------- 24,8-27 s: ¡POF!
+function sPof(t) {
+  const lt = t - T.pof;
+  setCam({ x: 470, y: 1120, z: 1.8 });
+  const blow = lt > 0.55; if (blow) shakeCam(t, 18 * (1 - seg(lt, 0.55, 1.6)));
+  const o = PACO(); o.t = t; o.puff = blow ? 0 : 1 + seg(lt, 0, 0.5) * 0.3;
+  Object.assign(o, { chest: blow ? 0 : seg(lt, 0, 0.5), handR: [190, -440], poseR: 'open', handL: [-190, -440], poseL: 'open',
+    face: !blow ? full(t, { mouth: 'chew', eyes: 'closed', cheeks: 1 + seg(lt, 0, 0.5) * 0.4, brow: { angry: 0.8 } }) : { mouth: 'scream', eyes: 'wide', t } });
+  compose(t, OPT({
+    bg: () => xmasKitchenBG(), dof: 4,
+    ch: tt => { kitchenTable(TOP); clipAbove(() => { paco(o); puffCheeks(o, o.puff || 0); }); if (blow) whiteOver(seg(lt, 0.6, 1.2) * 0.75); },
+    over: tt => { if (blow) { const [x, y] = mouthPos(o); flourCloud(x + 80, y, 300 + seg(lt, 0.55, 1.0) * 600, 1 - seg(lt, 1.6, 2.2) * 0.85, t); boom('¡POF!', 560, 900, 110, '#FFFFFF', '#C8A060', t, T.pof + 0.6, -0.1, 1.4); } },
+  }));
+}
+// ---------- 27-31,5 s: Paco nevado, mamá también
+function sSnow(t) {
+  const lt = t - T.snow;
+  setCam(camLerp({ x: 470, y: 1180, z: 1.5 }, { x: 470, y: 1160, z: 1.6 }, seg(lt, 0, 4.5)));
+  const o = PACO(); o.t = t;
+  Object.assign(o, { handR: [190, -440], poseR: 'open', handL: [-190, -440], poseL: 'open', face: { mouth: 'wobble', eyes: Math.floor(t * 1.5) % 4 === 0 ? 'closed' : 'open', look: [0.8, -0.5], t } });
+  compose(t, OPT({
+    bg: () => xmasKitchenBG(), dof: 4,
+    ch: tt => { kitchenTable(TOP); clipAbove(() => { paco(o); puffCheeks(o, o.puff || 0); }); whiteOver(0.72); },
+    over: tt => { flourCloud(520, 1500, 500, 0.6 * (1 - seg(lt, 0, 2.0)), t); for (let i = 0; i < 10; i++) { const pp = (t * 0.3 + hash(i)) % 1; ctx.fillStyle = `rgba(255,255,255,${0.9 - pp * 0.8})`; ell(200 + hash(i + 2) * 600, 700 + pp * 900, 7, 7); ctx.fill(); } },
+  }));
+}
+// ---------- 31,5-37,5 s: mamá se come uno entero
+function sMama(t) {
+  const lt = t - T.mama;
+  setCam(camLerp({ x: 540, y: 1080, z: 1.05 }, { x: 540, y: 1000, z: 1.3 }, seg(lt, 2.4, 3.6)));
+  const mo = Object.assign({}, MAMA, { x: 540, y: 1820, s: 1.0, t });
+  const mp = mouthPos(mo), p = seg(lt, 2.0, 2.7), inMouth = lt > 2.7;
+  const hand = inMouth ? [lerp(mp[0] + 40, 760, seg(lt, 2.8, 3.2)), lerp(mp[1], 1400, seg(lt, 2.8, 3.2))] : [lerp(780, mp[0] + 40, p), lerp(1350, mp[1], p)];
+  Object.assign(mo, { handR: loc(mo, hand[0], hand[1]), poseR: inMouth ? 'open' : 'grab', handL: [-180, -600], poseL: 'wave',
+    face: lt < 2.0 ? { mouth: talk(t), eyes: 'happy', look: [0, 0], t } : !inMouth ? { mouth: 'open', eyes: 'happy', t } : full(t, { eyes: lt > 4.2 ? 'wide' : 'happy', sweat: lt > 4.2 ? t * 2 : 0, brow: { raise: lt > 4.2 ? 1 : 0 } }) });
+  compose(t, OPT({
+    bg: () => { ctx.fillStyle = '#F2D9C0'; ctx.fillRect(-300, -300, W + 600, H + 600); halftone(-300, -300, W + 600, H + 600, 'rgba(160,110,60,0.12)', 30); }, dof: 2,
+    ch: tt => { person(mo); if (inMouth) puffCheeks(mo, Math.min(1, seg(lt, 2.7, 2.9))); if (!inMouth) { const hp = hAbs(mo, mo.handR); polvoron(hp[0] - 10, hp[1] - 30, 0.85, -0.2, false); } },
+    over: tt => { if (inMouth) { boom('¡ÑAM!', 760, 860, 70, '#FFFFFF', '#E8A23A', t, T.mama + 2.75, 0.12, 1.1); flourPuffs(mp[0] + 30, mp[1], t, T.mama + 2.8, 6); }
+      if (lt > 4.2) { const [x, y, R] = headPos(mo); alertMarks(x, y - R * 1.15, 0.8, -1.57, t, T.mama + 4.2); }
+      // Paco pequeño, enharinado, en la esquina de la videollamada
+      if (lt > 0.4) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); roundRect(70, 1420, 260, 340, 30); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = LINE; ctx.stroke();
+        ctx.save(); roundRect(80, 1430, 240, 320, 24); ctx.clip(); ctx.fillStyle = '#F7E3B0'; ctx.fillRect(80, 1430, 240, 320);
+        const po = { who: 'paco', outfit: 'pacoCasa', x: 200, y: 1930, s: 0.42, t, face: { mouth: lt > 3.0 ? 'grin' : 'wobble', eyes: lt > 3.0 ? 'happy' : 'open', t } }; person(po); ctx.fillStyle = 'rgba(251,248,240,0.6)'; ctx.fillRect(80, 1430, 240, 320); ctx.restore(); ctx.restore(); } },
+  }));
+}
+</script></body></html>
