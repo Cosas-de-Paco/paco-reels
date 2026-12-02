@@ -51,7 +51,7 @@
    "slug": "luces-arbol",
    "tema": "Las luces del árbol",
    "portada_ms": 2200,
-   "estado": "programado",
+   "estado": "publicado",
    "adviento": 2
   },
   {
@@ -66,10 +66,13 @@
   },
   {
    "fecha": "2026-12-04",
-   "estado": "libre",
+   "estado": "programado",
    "adviento": 4,
    "tema": "El amigo invisible de la oficina",
-   "idea": "Sorteo del amigo invisible en el trabajo: a Paco le toca el jefe. Fórmula: trabajo, compañero reconocible."
+   "idea": "Sorteo del amigo invisible en el trabajo: a Paco le toca el jefe. Fórmula: trabajo, compañero reconocible.",
+   "numero": 28,
+   "slug": "amigo-invisible",
+   "portada_ms": 6000
   },
   {
    "fecha": "2026-12-05",

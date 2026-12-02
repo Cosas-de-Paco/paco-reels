@@ -1,0 +1,161 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:"Fredoka";src:url("Fredoka.ttf")}html,body{margin:0;padding:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="common.js"></script><script src="hd.js"></script><script src="fx.js"></script><script src="body2.js"></script><script src="cel.js"></script><script src="props14.js"></script><script src="lib.js"></script><script src="arms.js"></script><script src="anim.js"></script><script src="p20.js"></script><script src="adv.js"></script><script src="p28.js"></script>
+<script>
+// Reel 28: El amigo invisible de la oficina (38 s). Adviento, día 4. Sin título ni iris: rótulo en t = 0.
+const T = { paper: 4.2, budget: 8.6, swap: 15.2, thanks: 22.4, mine: 29.6, end: 38.0 };
+const GRADE = { top: '#FFE6C0', bot: '#5A6AC0', a: 0.2 };
+const OPT = o => Object.assign({ dof: 3, grade: GRADE, rim: { col: '#FFE6B5', a: 0.5 }, bloom: 0.2, vig: 0.34 }, o);
+const DESK = 1400;
+function hAbs(o, h) { return [o.x + h[0] * o.s, o.y + h[1] * o.s]; }
+const talk = t => ['open', 'smile', 'o', 'grin', 'open', 'flat'][Math.floor(t * 7) % 6];
+const PE = o => pacoE(o);
+
+window.draw = function (t) {
+  if (t < T.paper) sDraw(t);
+  else if (t < T.budget) sPaper(t);
+  else if (t < T.swap) sBudget(t);
+  else if (t < T.thanks) sSwap(t);
+  else if (t < T.mine) sThanks(t);
+  else sMine(t);
+  ctx = MAINCTX; ctx.setTransform(1, 0, 0, 1, 0, 0);
+  caption2('4 de diciembre:\namigo *invisible*', t, -1.5, 2.3);
+  caption2('¿A quién te *toca*?', t, 2.4, T.paper - 0.05);
+  caption2('Te toca…', t, T.paper + 0.1, 5.3);
+  caption2('…el *jefe*', t, 5.4, T.budget - 0.1);
+  caption2('Límite: *10€*', t, T.budget + 0.1, 10.9);
+  caption2('Pero es el *jefe*…', t, 11.0, 12.7);
+  caption2('Corbata de seda:\n*89€*', t, 12.8, T.swap - 0.1);
+  caption2('Día del *intercambio*', t, T.swap + 0.1, 17.3);
+  caption2('«Ahora me *sube*\nel sueldo»', t, 19.6, T.thanks - 0.1);
+  caption2('Era *invisible*', t, 26.9, T.mine - 0.1);
+  caption2('Y a Paco\nle *regalan*…', t, T.mine + 0.1, 31.9);
+  caption2('Un *llavero*\nde *1€*', t, 32.1, 35.0);
+  caption2('De *Martínez*', t, 35.1, T.end + 0.2);
+  advBadge(4, t);
+  grain(t, 0.045);
+  for (const c of [T.paper, T.budget, T.swap, T.thanks, T.mine]) whip(t, c);
+};
+// ---------- 0-4,2 s: el sorteo
+function sDraw(t) {
+  setCam(camLerp({ x: 540, y: 1150, z: 1.12 }, { x: 500, y: 1120, z: 1.3 }, seg(t, 1.6, 3.6)));
+  const c = Object.assign({}, COMP, { x: 800, y: 1850, s: 0.92, t });
+  Object.assign(c, { handL: loc(c, 560, 1370), handR: loc(c, 720, 1370), poseL: 'grab', poseR: 'grab',
+    face: { mouth: t < 2.4 ? 'smile' : 'grin', eyes: 'happy', look: [-0.6, 0.2], t } });
+  const o = { x: 300, y: 1850, s: 0.95, t };
+  const dive = seg(t, 0.1, 0.8), pull = seg(t, 0.95, 1.6), open = seg(t, 2.2, 2.7);
+  let hand = t < 0.9 ? [lerp(440, 640, dive), lerp(1360, 1250, dive)] : [lerp(640, 450, pull), lerp(1250, 1370, pull)];
+  if (t > 1.6) hand = [450 + wv(t, 3, 4), 1370];
+  const holding = t > 0.9;
+  Object.assign(o, { handR: loc(o, hand[0], hand[1]), poseR: holding ? 'grab' : 'open',
+    handL: t > 1.9 ? loc(o, lerp(260, 330, seg(t, 1.9, 2.3)), 1370) : [-182, -262], poseL: t > 1.9 ? 'grab' : 'open',
+    face: t < 2.6 ? { mouth: 'grin', eyes: 'happy', look: [0.7, 0.3], brow: { raise: 0.5 }, t } : { mouth: 'o', eyes: 'open', look: [0.3, 0.9], brow: { raise: 0.8 }, t } });
+  compose(t, OPT({
+    bg: () => xmasOfficeBG(t),
+    ch: tt => { person(c); PE(o); raffleBox(640, 1330, 0.85); },
+    fg: () => deskPlain(DESK + 60),
+    over: tt => { if (holding) { const sx = t > 1.9 ? (hand[0] + 390) / 2 - 20 : hand[0]; slip(sx, hand[1] - 30, 1.1, -0.05, open, [['?', 60, '#16100F']]); }
+      if (t > 0.9 && t < 1.8) surprise(hand[0], hand[1] - 60, 70, t, 0.95, 8);
+      const [x, y, R] = headPos(o); if (t > 2.6) alertMarks(x, y - R * 1.15, 0.7, -1.57, t, 2.6); },
+  }));
+}
+// ---------- 4,2-8,6 s: el papelito: el jefe
+function sPaper(t) {
+  const lt = t - T.paper, shock = lt > 1.1;
+  setCam(camLerp({ x: 540, y: 1220, z: 1.55 }, { x: 540, y: 1200, z: 1.72 }, seg(lt, 0, 4.4)));
+  if (shock && lt < 1.6) shakeCam(t, 16 * (1 - seg(lt, 1.1, 1.6)));
+  const o = { x: 540, y: 1920, s: 1.0, t };
+  Object.assign(o, { handL: loc(o, 380, 1470), handR: loc(o, 700, 1470), poseL: 'grab', poseR: 'grab',
+    face: !shock ? { mouth: 'o', eyes: 'open', look: [0, 0.9], brow: { raise: 0.6 }, t } : { mouth: 'scream', eyes: 'wide', look: [0, 0.3], brow: { raise: 1 }, sweat: t * 3, t } });
+  compose(t, OPT({
+    bg: () => xmasOfficeBG(t), dof: 6,
+    mid: tt => { if (shock) shockBurst(540, 1190, 430, t, '#FFE14D', seg(lt, 1.1, 1.3)); },
+    ch: tt => { PE(o); },
+    over: tt => { slip(540, 1420, 1.55, 0.03 + wv(t, 9, shock ? 0.03 : 0), seg(lt, 0, 0.5), [['D. RAMÓN', 52, '#16100F'], ['(el jefe)', 36, '#C8323C']]);
+      if (shock) boom('¡NOOO!', 540, 860, 100, '#FFFFFF', '#E8473A', t, T.paper + 1.15, -0.06, 1.6); },
+  }));
+}
+// ---------- 8,6-15,2 s: el presupuesto
+function sBudget(t) {
+  const lt = t - T.budget, smug = lt > 2.4, gift = lt > 4.2;
+  setCam(camLerp({ x: 520, y: 1140, z: 1.3 }, { x: 520, y: 1120, z: 1.42 }, seg(lt, 0, 6.6)));
+  const o = { x: 460, y: 1880, s: 0.98, t };
+  const gp = easeOutBack(prog(lt, 4.2, 4.6), 2);
+  if (!smug) Object.assign(o, { handR: loc(o, 520, 1150), poseR: 'fist', handL: [-182, -330], poseL: 'open',
+    face: { mouth: 'sour', eyes: 'half', look: [0.7, -0.8], brow: { raise: 0.4 }, t } });
+  else if (!gift) Object.assign(o, { handR: loc(o, 520 + wv(t, 16, 14), 1340), handL: loc(o, 400 - wv(t, 16, 14), 1340), poseR: 'grab', poseL: 'grab',
+    face: { mouth: 'smirk', eyes: 'half', lid: 0.5, look: [0.8, 0], brow: { angry: 0.3 }, t } });
+  else Object.assign(o, { handR: loc(o, 600, 1400), handL: loc(o, 330, 1400), poseR: 'grab', poseL: 'grab',
+    face: { mouth: 'grin', eyes: 'happy', look: [0.4, 0.4], t } });
+  compose(t, OPT({
+    bg: () => xmasOfficeBG(t), dof: 4,
+    ch: tt => { PE(o); if (gift) { giftBox(465, 1400, 0.95 * gp, '#22263A', '#E8B23A'); priceTag(620, 1330, 0.95 * gp, '89€', 0.25 + wv(t, 4, 0.08)); } },
+    fg: () => deskPlain(DESK + 60),
+    over: tt => { thinkBubble(330, 800, '10€', t, T.budget + 0.3, 10.9, 380, 1010, 90);
+      if (gift) { sparkles(t, 465, 1380, 6, 230); boom('¡CHIN!', 820, 900, 64, '#FFFFFF', '#E8B23A', t, T.budget + 4.25, 0.1, 1.0); } },
+  }));
+}
+// ---------- 15,2-22,4 s: el intercambio
+function sSwap(t) {
+  const lt = t - T.swap, lid = seg(lt, 1.2, 1.7), tie = seg(lt, 1.8, 2.4), dream = t > 19.5;
+  setCam(camLerp({ x: 540, y: 1120, z: 1.1 }, { x: dream ? 420 : 560, y: 1120, z: dream ? 1.35 : 1.18 }, seg(lt, dream ? 4.2 : 0, dream ? 5.0 : 4.0)));
+  const r = { x: 690, y: 1850, s: 0.95, t };
+  Object.assign(r, { handL: loc(r, 600, 1480), poseL: 'grab', handR: tie > 0 ? loc(r, lerp(740, 830, tie), lerp(1480, 1010, tie)) : loc(r, 760, 1480), poseR: 'grab',
+    face: lt < 1.7 ? { mouth: 'smile', eyes: 'open', look: [0, 0.9], brow: { raise: 0.5 }, t } : { mouth: 'grin', eyes: 'happy', look: [0.5, -0.3], brow: { raise: 0.8 }, t } });
+  const o = { x: 250, y: 1850, s: 0.9, t };
+  Object.assign(o, { handR: lt > 2.4 ? [270, -560] : [182, -280], poseR: lt > 2.4 ? 'thumb' : 'open', handL: [-182, -280], poseL: 'open',
+    face: dream ? { mouth: 'grin', eyes: 'happy', look: [0.3, -0.6], t } : { mouth: 'grin', eyes: 'open', look: [0.9, 0.2], sweat: t * 1.5, brow: { raise: 0.7 }, t } });
+  compose(t, OPT({
+    bg: () => xmasOfficeBG(t),
+    ch: tt => { ramon(r); giftBox(680, 1480, 0.8, '#22263A', '#E8B23A', lid); if (tie > 0) { const hp = hAbs(r, r.handR); silkTie(hp[0] + 5, hp[1] + 10, 0.9, 0.08 + wv(t, 3, 0.06)); }
+      PE(o); if (dream) starEyes(o, t); },
+    over: tt => { if (tie > 0.9) { sparkles(t, 830, 1150, 6, 170); heartsPop(700, 900, t, T.swap + 2.1, 6); }
+      bubble2(620, 760, '¡Me encanta!', t, T.swap + 2.2, 19.4, 740, 930, 60);
+      if (dream) { for (let i = 0; i < 6; i++) { const pp = (t * 0.5 + hash(i)) % 1; lab('€', 120 + hash(i + 3) * 380, 980 - pp * 420, 60 + hash(i) * 30, `rgba(60,170,90,${1 - pp})`); } } },
+  }));
+}
+// ---------- 22,4-29,6 s: «¡Gracias, Martínez!»
+function sThanks(t) {
+  const lt = t - T.thanks, shock = lt > 2.5;
+  setCam(camLerp({ x: 560, y: 1120, z: 1.1 }, { x: shock ? 380 : 600, y: 1120, z: shock ? 1.4 : 1.15 }, seg(lt, shock ? 2.5 : 0, shock ? 3.2 : 2.0)));
+  if (shock && lt < 3.0) shakeCam(t, 14 * (1 - seg(lt, 2.5, 3.0)));
+  const r = { x: 580, y: 1850, s: 0.95, t };
+  Object.assign(r, { handR: loc(r, 790, 1320), poseR: 'open', handL: loc(r, 470, 1250), poseL: 'grab',
+    face: lt < 2.5 ? { mouth: talk(t), eyes: 'happy', look: [0.9, 0], t } : { mouth: 'grin', eyes: 'happy', look: [0.9, 0], t } });
+  const m = { x: 910, y: 1850, s: 0.95, t };
+  Object.assign(m, { handR: [182, -280], handL: lt > 2.5 ? [-270, -560] : [-182, -280], poseL: lt > 2.5 ? 'thumb' : 'open', poseR: 'open',
+    face: { mouth: lt < 1.2 ? 'o' : 'smirk', eyes: lt < 1.2 ? 'open' : 'half', lid: 0.5, look: [-0.8, 0], brow: { raise: lt < 1.2 ? 0.8 : 0.2 }, t } });
+  const o = { x: 210, y: 1850, s: 0.9, t };
+  Object.assign(o, { handR: shock ? [240, -800] : [270, -560], poseR: shock ? 'open' : 'thumb', handL: shock ? [-240, -800] : [-182, -280], poseL: 'open',
+    face: !shock ? { mouth: 'grin', eyes: 'happy', look: [0.9, 0], t } : { mouth: 'scream', eyes: 'wide', look: [0.9, 0], brow: { raise: 1 }, sweat: t * 3, t } });
+  compose(t, OPT({
+    bg: () => xmasOfficeBG(t),
+    mid: tt => { if (shock) shockBurst(headPos(o)[0], headPos(o)[1], 330, t, '#FFE14D', seg(lt, 2.5, 2.7)); },
+    ch: tt => { chico(m); ramon(r); const hp = hAbs(r, r.handL); silkTie(hp[0] - 5, hp[1] + 10, 0.85, -0.05); PE(o); },
+    over: tt => { bubble2(600, 690, '¡Gracias,\nMartínez!', t, T.thanks + 0.2, 25.0, 600, 930, 60);
+      bubble2(840, 760, 'De nada, jefe', t, 25.1, 26.9, 900, 950, 54);
+      if (shock) boom('¿¡QUÉ!?', 280, 830, 90, '#FFFFFF', '#E8473A', t, T.thanks + 2.55, -0.08, 1.6); },
+  }));
+}
+// ---------- 29,6-38 s: el regalo de Paco
+function sMine(t) {
+  const lt = t - T.mine, lid = seg(lt, 1.6, 2.1), up = seg(lt, 2.4, 2.9), mart = t > 35.1;
+  setCam(camLerp({ x: 540, y: 1180, z: 1.5 }, { x: mart ? 640 : 540, y: 1180, z: mart ? 1.25 : 1.62 }, seg(lt, mart ? 5.5 : 0, mart ? 6.0 : 5.0)));
+  const o = { x: 520, y: 1920, s: 1.0, t };
+  const kp = [lerp(560, 640, up), lerp(1440, 1180, up)];
+  Object.assign(o, { handL: loc(o, 400, 1460), poseL: 'grab', handR: up > 0 ? loc(o, kp[0], kp[1]) : loc(o, 620, 1460), poseR: 'grab',
+    face: lt < 2.4 ? { mouth: 'grin', eyes: 'happy', look: [0, 0.9], brow: { raise: 0.6 }, t } : { mouth: 'flat', eyes: 'half', lid: 0.6, look: [0.5, -0.2], t } });
+  const m = { x: 1010, y: 1850, s: 0.95, t, handL: [-270, -560], poseL: 'thumb', handR: [182, -280], poseR: 'open', face: { mouth: 'smirk', eyes: 'half', lid: 0.5, look: [-0.8, 0], t } };
+  const mx = lerp(1400, 1010, easeOutBack(prog(t, 35.1, 35.6), 1.6)); m.x = mx;
+  compose(t, OPT({
+    bg: () => xmasOfficeBG(t), dof: 5,
+    ch: tt => { if (mart) chico(m); PE(o); giftBox(500, 1460, 0.62, '#7BD389', '#C8323C', lid);
+      if (up > 0) keychain(kp[0], kp[1] + 30, 0.9, Math.sin(t * 3) * 0.25); },
+    over: tt => { if (lt > 3.0) { const [x, y, R] = headPos(o); gloom(x, y, R, seg(lt, 3.0, 3.6)); }
+      if (up > 0.9) priceTag(kp[0] + 90, kp[1] + 200, 0.6, '1€', -0.2); },
+  }));
+}
+</script></body></html>
