@@ -56,7 +56,7 @@
   },
   {
    "fecha": "2026-12-03",
-   "estado": "programado",
+   "estado": "publicado",
    "adviento": 3,
    "tema": "El polvorón",
    "idea": "Paco se mete un polvorón entero en la boca y justo llama mamá por videollamada: no puede hablar, tose nube de harina. Fórmula: madre + glotonería.",
@@ -76,10 +76,13 @@
   },
   {
    "fecha": "2026-12-05",
-   "estado": "libre",
+   "estado": "programado",
    "adviento": 5,
    "tema": "La foto de Navidad familiar",
-   "idea": "Foto de grupo con el temporizador: Paco mete barriga justo en el clic y le sale todo mal. Fórmula: mete barriga."
+   "idea": "Foto de grupo con el temporizador: Paco mete barriga justo en el clic y le sale todo mal. Fórmula: mete barriga.",
+   "numero": 29,
+   "slug": "foto-familia",
+   "portada_ms": 10800
   },
   {
    "fecha": "2026-12-06",
