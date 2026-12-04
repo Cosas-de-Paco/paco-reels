@@ -1,0 +1,173 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:"Fredoka";src:url("Fredoka.ttf")}html,body{margin:0;padding:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="common.js"></script><script src="hd.js"></script><script src="fx.js"></script><script src="body2.js"></script><script src="cel.js"></script><script src="props14.js"></script><script src="lib.js"></script><script src="arms.js"></script><script src="anim.js"></script><script src="p20.js"></script><script src="adv.js"></script><script src="p26.js"></script><script src="p28.js"></script><script src="p30.js"></script>
+<script>
+// Reel 30: El jersey de renos de la abuela (38 s). Adviento, día 6. Sin título ni iris: rótulo en t = 0.
+const T = { smile: 4.6, wear: 9.4, push: 15.0, street: 20.0, home: 27.5, hat: 31.6, end: 38.0 };
+const WARM = { top: '#FFE0B0', bot: '#5A6AC0', a: 0.25 };
+const DAY = { top: '#FFF2D8', bot: '#7FA8E0', a: 0.15 };
+const OPT = o => Object.assign({ dof: 3, grade: WARM, rim: { col: '#FFE6B5', a: 0.5 }, bloom: 0.25, vig: 0.36 }, o);
+const Y = 1820, ABU = { x: 300, s: 0.86 }, PAC = { x: 720, s: 0.95 };
+const talk = t => ['open', 'smile', 'o', 'grin', 'open', 'flat'][Math.floor(t * 7) % 6];
+function lights(t, on) { NOSE = on ? (0.6 + 0.4 * Math.abs(Math.sin(t * 6))) : 0; BLINK = on; BT = t; }
+
+window.draw = function (t) {
+  lights(t, 0);
+  if (t < T.smile) sOpen(t);
+  else if (t < T.wear) sSmile(t);
+  else if (t < T.push) sWear(t);
+  else if (t < T.street) sPush(t);
+  else if (t < T.home) sStreet(t);
+  else if (t < T.hat) sHome(t);
+  else sHat(t);
+  ctx = MAINCTX; ctx.setTransform(1, 0, 0, 1, 0, 0);
+  flash(t, 24.2, 0.5);
+  caption2('6 de diciembre:\nregalo de la *abuela*', t, -1.5, 2.5);
+  caption2('Jersey de *renos*', t, 2.6, T.smile - 0.1);
+  caption2('Sonríe, *Paco*', t, T.smile + 0.1, T.wear - 0.1);
+  caption2('Tiene *luces*…', t, T.wear + 1.2, 12.3);
+  caption2('…y *música*', t, 12.4, T.push - 0.1);
+  caption2('Y ahora,\na la *calle*', t, T.push + 0.1, T.street - 0.1);
+  caption2('Domingo, 12:00:\ncalle *llena*', t, T.street + 0.1, 23.8);
+  caption2('Y tu *cuñado*,\ncon el móvil', t, 23.9, T.home - 0.1);
+  caption2('Por fin en *casa*', t, T.home + 0.1, 29.3);
+  caption2('Pero hay *más*', t, 29.4, T.hat - 0.1);
+  caption2('Conjunto *completo*', t, T.hat + 0.1, 35.0);
+  advBadge(6, t);
+  grain(t, 0.045);
+  for (const c of [T.smile, T.wear, T.push, T.street, T.home, T.hat]) whip(t, c);
+};
+function abuela(t, o) { return person(Object.assign({ who: 'abuela', x: ABU.x, y: Y, s: ABU.s, t: t + 2, handL: [-80, -400], handR: [80, -400], poseL: 'open', poseR: 'open', face: { mouth: 'grin', eyes: 'happy', t } }, o)); }
+// ---------- 0-4,6 s: abre el regalo y saca el jersey
+function sOpen(t) {
+  setCam(camLerp({ x: 540, y: 1230, z: 1.12 }, { x: 580, y: 1200, z: 1.2 }, seg(t, 0, 4.6)));
+  const open = prog(t, 0.5, 1.1), rev = easeOutBack(prog(t, 0.6, 1.3), 1.6);
+  const o = { x: PAC.x, y: Y, s: PAC.s, t };
+  const jx = PAC.x - 30, jy = 1500 - rev * 30;
+  if (t < 0.6) { const tug = Math.sin(t * 30) * 8; Object.assign(o, { handL: loc(o, jx - 150 - tug, 1450), handR: loc(o, jx + 150 + tug, 1450), poseL: 'grab', poseR: 'grab', face: { mouth: 'grin', eyes: 'happy', t } }); }
+  else Object.assign(o, { handL: loc(o, jx - 150 * PAC.s, jy - 150 * PAC.s), handR: loc(o, jx + 150 * PAC.s, jy - 150 * PAC.s), poseL: 'grab', poseR: 'grab',
+    face: t < 1.6 ? { mouth: 'grin', eyes: 'happy', t } : { mouth: 'scream', eyes: 'wide', look: [-0.3, 0.6], brow: { raise: 1 }, sweat: t > 2.2 ? t * 2 : 0, t } });
+  compose(t, OPT({
+    bg: () => xmasLivingBG(0), dof: 5,
+    ch: tt => { xmasTree(940, 1520, 0.6, { t, lights: 1, on: 1, star: true, blink: true });
+      abuela(t, { handL: [-60, -390], handR: [60, -390], face: t < 1.6 ? { mouth: 'smile', eyes: 'happy', t } : { mouth: 'grin', eyes: 'happy', look: [0.8, 0], t } });
+      paco(o); if (t < 1.1) softParcel(jx, 1480, PAC.s, open); if (t > 0.6) jumperProp(jx, jy, PAC.s * rev, Math.sin(t * 3) * 0.02, t * 3); },
+    over: tt => { scraps(jx, 1500, t, 0.55, 10); if (t > 0.5 && t < 1.6) boom('¡RAS!', 840, 960, 80, '#FFFFFF', '#3FA65A', t, 0.5, 0.1, 1.1);
+      if (t > 1.6) { const [x, y, R] = headPos(o); surprise(x, y, R * 1.1, t, 1.6); } },
+  }));
+}
+// ---------- 4,6-9,4 s: sonrisa forzada; la abuela: «¡Lo he hecho yo!»
+function sSmile(t) {
+  const lt = t - T.smile;
+  setCam(camLerp({ x: 600, y: 1180, z: 1.45 }, { x: 620, y: 1150, z: 1.6 }, seg(lt, 0, 4.8)));
+  const o = { x: PAC.x, y: Y, s: PAC.s, t }, jx = PAC.x - 30, jy = 1470;
+  Object.assign(o, { handL: loc(o, jx - 150 * PAC.s, jy - 150 * PAC.s), handR: loc(o, jx + 150 * PAC.s, jy - 150 * PAC.s), poseL: 'grab', poseR: 'grab',
+    face: { mouth: 'grin', eyes: lt < 2.6 ? 'happy' : 'wide', look: [-0.7, 0.1], brow: { raise: 0.4 }, sweat: t * 2.2, flush: 0.2, t } });
+  compose(t, OPT({
+    bg: () => xmasLivingBG(0), dof: 5,
+    ch: tt => { abuela(t, lt > 2.8 ? { handR: [300, -520], poseR: 'point', face: { mouth: talk(t), eyes: 'happy', t } } : { face: { mouth: talk(t), eyes: 'happy', t } });
+      paco(o); jumperProp(jx, jy + Math.sin(t * 30) * (lt > 2.8 ? 4 : 0), PAC.s, 0.01, t * 3); },
+    over: tt => { bubble2(480, 930, '¡Lo he tejido yo!\nTres meses', t, T.smile + 0.3, T.smile + 2.7, 380, 1060, 50);
+      bubble2(430, 930, '¡Póntelo,\nque te vea!', t, T.smile + 2.8, T.wear - 0.05, 380, 1060, 60);
+      if (lt > 2.8) { const [x, y, R] = headPos(o); alertMarks(x, y - R * 1.15, 0.8, -1.57, t, T.smile + 2.8); } },
+  }));
+}
+// ---------- 9,4-15 s: puesto; la abuela le aprieta la nariz: luces y música
+function sWear(t) {
+  const lt = t - T.wear, press = lt > 0.8 && lt < 1.3;
+  lights(t, lt > 1.1 ? 1 : 0);
+  setCam(camLerp({ x: 560, y: 1250, z: 1.12 }, { x: 640, y: 1220, z: 1.4 }, seg(lt, 1.4, 5.4)));
+  const o = { x: PAC.x, y: Y, s: PAC.s, t, handL: [-150, -280], handR: [150, -280], poseL: 'open', poseR: 'open',
+    face: lt < 1.1 ? { mouth: 'flat', eyes: 'half', lid: 0.4, look: [-0.6, 0.3], t } : lt < 3 ? { mouth: 'o', eyes: 'wide', look: [0, 1], brow: { raise: 1 }, t } : { mouth: 'wobble', eyes: 'half', lid: 0.55, brow: { angry: 0.1 }, sweat: t * 1.5, t } };
+  const [nx, ny] = [PAC.x, Y - 418 * PAC.s + 46 * PAC.s];
+  compose(t, OPT({
+    bg: () => xmasLivingBG(0),
+    ch: tt => { xmasTree(940, 1520, 0.6, { t, lights: 1, on: 1, star: true, blink: true });
+      const reach = lt < 1.6 ? seg(lt, 0, 0.8) : 1 - seg(lt, 1.6, 2.2);
+      abuela(t, { x: ABU.x + reach * 80, handR: loc({ x: ABU.x + reach * 80, y: Y, s: ABU.s }, lerp(ABU.x + 150, nx - 20, reach), lerp(Y - 380, ny, reach)), poseR: reach > 0.5 ? 'point' : 'open', face: { mouth: lt > 1.1 ? 'grin' : 'smile', eyes: 'happy', t } });
+      pacoR(o); },
+    over: tt => { if (press) boom('¡PIC!', nx - 120, ny - 160, 60, '#FFFFFF', '#E8473A', t, T.wear + 0.8, -0.1, 0.7);
+      if (lt > 1.1) { notes(nx, ny - 120, t, seg(lt, 1.1, 1.5)); if (lt < 3.4) boom('♫ JINGLE BELLS ♫', 540, 1560, 66, '#FFFFFF', '#2F8FD6', t, T.wear + 1.2, -0.04, 2.2); } },
+  }));
+}
+// ---------- 15-20 s: «¡Ahora a la calle!» la abuela le empuja hacia la puerta
+function sPush(t) {
+  const lt = t - T.push, mv = seg(lt, 1.6, 5.0);
+  lights(t, 1);
+  setCam(camLerp({ x: 560, y: 1260, z: 1.1 }, { x: 700, y: 1260, z: 1.15 }, seg(lt, 0, 5)));
+  const px = lerp(620, 900, mv), w = walkCycle(t, 14, lt > 1.6 ? 30 : 0);
+  const o = { x: px, y: Y, s: PAC.s, t, lean: lt > 1.6 ? 0.1 : 0, footL: w.footL, footR: w.footR, handL: [-200, -420], handR: [200, -420], poseL: 'open', poseR: 'open',
+    face: lt < 1.6 ? { mouth: 'o', eyes: 'wide', look: [-0.8, 0], brow: { raise: 1 }, t } : { mouth: 'scream', eyes: 'wide', look: [-0.8, 0], brow: { raise: 1 }, sweat: t * 3, t } };
+  compose(t, OPT({
+    bg: () => { xmasLivingBG(0); ctx.save(); roundRect(960, 640, 300, 870, 10); fillLine('#8A5A3A', 9); ell(1000, 1100, 18, 18); fillLine('#FFD23F', 5); ctx.restore(); },
+    ch: tt => { const ax = lt < 1.6 ? 360 : px - 330; const ao = { x: ax, y: Y, s: ABU.s };
+      abuela(t, { x: ax, lean: lt > 1.6 ? 0.14 : 0, handL: lt > 1.6 ? loc(ao, px - 110, Y - 420) : [-80, -400], handR: lt > 1.6 ? loc(ao, px - 100, Y - 330) : [300, -520], poseL: 'open', poseR: lt > 1.6 ? 'open' : 'point', face: { mouth: talk(t), eyes: 'happy', brow: { angry: 0.2 }, t } });
+      pacoR(o); },
+    over: tt => { bubble2(420, 900, '¡A la calle,\nque te vean!', t, T.push + 0.2, T.push + 3.2, 360, 1000, 60);
+      notes(px, Y - 400, t, 0.8); if (lt > 1.6) motionArcs(px - 180, Y - 450, 100, 2.6, 3.7, 0.7); },
+  }));
+}
+// ---------- 20-27,5 s: la calle; risas; el cuñado con el móvil
+function sStreet(t) {
+  const lt = t - T.street, mv = seg(lt, 0, 3.4);
+  lights(t, 1);
+  setCam(camLerp({ x: 540, y: 1180, z: 1.0 }, { x: 620, y: 1150, z: 1.12 }, seg(lt, 3.6, 5)));
+  const px = lerp(160, 560, mv), walking = lt < 3.4, w = walkCycle(t, 12, walking ? 34 : 0);
+  const o = { x: px, y: 1660, s: 0.9, t, footL: w.footL, footR: w.footR, handL: [-160, -300], handR: [160, -300], poseL: 'fist', poseR: 'fist',
+    face: lt < 3.8 ? { mouth: 'wobble', eyes: 'half', lid: 0.45, look: [0.8, 0.2], flush: 0.6, sweat: t * 2, t } : lt < 4.4 ? { mouth: 'o', eyes: 'wide', look: [1, 0], brow: { raise: 1 }, flush: 0.6, t } : { mouth: 'scream', eyes: 'wide', look: [1, 0], brow: { raise: 1 }, flush: 0.8, sweat: t * 3, t } };
+  const cin = seg(lt, 3.4, 4.0), cx = lerp(1260, 900, cin);
+  compose(t, OPT({
+    grade: DAY, rim: { col: '#FFF6E0', a: 0.4 },
+    bg: () => streetBG(0, 'CHURRERÍA'),
+    ch: tt => {
+      person({ who: 'cajera', outfit: 'amiga', x: 860, y: 1620, s: 0.82, t: t + 1, lean: -0.06, handL: [-150, -300], handR: lt > 0.8 ? [-320, -520] : [150, -300], poseR: lt > 0.8 ? 'point' : 'open', face: lt > 0.8 ? { mouth: 'grin', eyes: 'closed', t } : { mouth: 'o', eyes: 'wide', look: [-1, 0], t } });
+      person({ who: 'senor', x: lerp(-60, 60, seg(lt, 0, 1.5)), y: 1640, s: 0.84, t: t + 3, handL: [-200, -300], handR: [200, -420], poseL: 'open', poseR: 'fist', face: lt > 1.4 ? { mouth: 'grin', eyes: 'closed', t } : { mouth: 'o', eyes: 'open', look: [1, 0], t } });
+      pacoR(o);
+      if (lt > 3.4) { const co = { x: cx, y: 1700, s: 0.95, t: t + 2 }; chico(Object.assign(co, { handR: loc(co, cx - 150, 1080), poseR: 'grab', handL: [-180, -300], face: { mouth: 'smirk', eyes: 'half', lid: 0.3, look: [-1, 0], t } }));
+        phone(cx - 150, 1060, 1.5, '', 0.08); } },
+    over: tt => { const [hx, hy] = headPos(o); notes(px, 1660 - 380 * 0.9, t, 1); if (lt > 1.0 && lt < 3.6) { jaja(880, 880, t, T.street + 1.0, 0.1); jaja(130, 920, t, T.street + 1.6, -0.1); }
+      if (lt > 4.2) boom('¡CLIC!', 760, 1280, 90, '#FFFFFF', '#16100F', t, T.street + 4.2, 0.06, 0.9);
+      bubble2(520, 740, '¡Para el grupo\nde la familia!', t, T.street + 4.8, T.home - 0.05, 880, 960, 52);
+      if (lt > 4.4) { const [x, y, R] = headPos(o); surprise(x, y, R * 1.1, t, T.street + 4.4); } },
+  }));
+}
+// ---------- 27,5-31,6 s: por fin en casa... y el gorro a juego
+function sHome(t) {
+  const lt = t - T.home, ain = seg(lt, 1.2, 2.0);
+  setCam(camLerp({ x: 600, y: 1240, z: 1.12 }, { x: 620, y: 1180, z: 1.35 }, seg(lt, 2.2, 3.0)));
+  const shock = lt > 2.2;
+  if (shock && lt < 2.6) shakeCam(t, 10);
+  const o = { x: PAC.x, y: Y, s: PAC.s, t, lean: shock ? -0.05 : 0, handL: shock ? [-260, -560] : [-140, -250], handR: shock ? [260, -560] : [140, -250], poseL: shock ? 'open' : 'grab', poseR: shock ? 'open' : 'grab',
+    face: lt < 1.2 ? { mouth: 'smile', eyes: 'closed', t } : !shock ? { mouth: 'o', eyes: 'open', look: [-1, 0], brow: { raise: 0.6 }, t } : { mouth: 'scream', eyes: 'wide', look: [-0.8, 0.1], brow: { raise: 1 }, sweat: t * 3, t } };
+  const ax = lerp(-150, 330, ain);
+  compose(t, OPT({
+    bg: () => xmasLivingBG(0),
+    ch: tt => { xmasTree(940, 1520, 0.6, { t, lights: 1, on: 1, star: true, blink: true });
+      const ao = { x: ax, y: Y, s: ABU.s };
+      abuela(t, { x: ax, handL: loc(ao, ax + 60, Y - 380), handR: loc(ao, ax + 200, Y - 380), poseL: 'grab', poseR: 'grab', face: { mouth: lt > 1.6 ? talk(t) : 'grin', eyes: 'happy', t } });
+      giftBox(ax + 130, Y - 380 * ABU.s + 30, 0.62, '#3FA65A', '#E8233A');
+      pacoR(o); },
+    over: tt => { if (lt < 1.2) { const [x, y, R] = headPos(o); puff(x - R * 0.4, y + R * 0.5, 50 + lt * 40, 0.6 * (1 - lt / 1.2)); boom('UF…', x - R * 1.3, y - R * 0.6, 60, '#FFFFFF', '#5BC0EB', t, T.home + 0.2, -0.1, 1.0); }
+      bubble2(450, 860, '¡Y el gorro\na juego!', t, T.home + 1.6, T.hat - 0.05, ax + 60, 1130, 62);
+      if (shock) { const [x, y, R] = headPos(o); surprise(x, y, R * 1.1, t, T.home + 2.2); } },
+  }));
+}
+// ---------- 31,6-38 s: conjunto completo, todo parpadeando
+function sHat(t) {
+  const lt = t - T.hat;
+  lights(t, 1);
+  setCam(camLerp({ x: 560, y: 1200, z: 1.1 }, { x: 600, y: 1180, z: 1.22 }, seg(lt, 0, 6.4)));
+  const o = { x: PAC.x, y: Y, s: PAC.s, t, handL: [-150, -280], handR: [150, -280], poseL: 'open', poseR: 'open', face: { mouth: 'wobble', eyes: 'half', lid: 0.6, flush: 0.3, t } };
+  compose(t, OPT({
+    bg: () => xmasLivingBG(0),
+    ch: tt => { xmasTree(940, 1520, 0.6, { t, lights: 1, on: 1, star: true, blink: true });
+      abuela(t, { handL: [-60 + Math.sin(t * 12) * 30, -420], handR: [60 - Math.sin(t * 12) * 30, -420], face: { mouth: lt > 3.2 ? talk(t) : 'grin', eyes: 'happy', t } });
+      pacoR(o); antlerHat(o, t, 1); },
+    over: tt => { notes(PAC.x, Y - 400, t, 1); heartsPop(ABU.x, 1120, t, T.hat + 0.3, 6);
+      bubble2(420, 820, '¡Y mañana,\nla bufanda!', t, T.hat + 3.4, T.end + 0.2, 330, 1040, 62); },
+  }));
+}
+</script></body></html>

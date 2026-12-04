@@ -91,3 +91,5 @@ Cada vez que la tarea produzca un reel, antes de elegir tema saca en Metricool (
 | 22 Aparcamiento imposible (antes de la guía) | 2026-11-24 | 258 | 71 % | 18,6 s | 0 | Datos del 2 dic |
 | 23 Black Friday (antes de la guía) | 2026-11-26 | 79 | 29 % | 12,2 s | 0 | Datos del 2 dic. Arranque con pantalla de tienda y texto: el peor |
 | 24 La llamada de mamá (primero con la guía) | 2026-11-28 | 1803 | 74 % | 20,0 s | 0 | Datos del 2 dic. Récord de la cuenta |
+| 25 El calendario de Adviento | 2026-12-01 | 2214 | 80 % | 25,2 s | 0 | Datos del 4 dic. Nuevo récord |
+| 26 Las luces del árbol | 2026-12-02 | 1880 | 81 % | 22,5 s | 1 | Datos del 4 dic |

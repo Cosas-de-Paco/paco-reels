@@ -66,7 +66,7 @@
   },
   {
    "fecha": "2026-12-04",
-   "estado": "programado",
+   "estado": "publicado",
    "adviento": 4,
    "tema": "El amigo invisible de la oficina",
    "idea": "Sorteo del amigo invisible en el trabajo: a Paco le toca el jefe. Fórmula: trabajo, compañero reconocible.",
@@ -86,10 +86,13 @@
   },
   {
    "fecha": "2026-12-06",
-   "estado": "libre",
+   "estado": "programado",
    "adviento": 6,
    "tema": "El jersey de renos de la abuela",
-   "idea": "La abuela le regala un jersey de renos horroroso y Paco tiene que ponérselo delante de ella (y luego sale a la calle con él). Fórmula: abuela."
+   "idea": "La abuela le regala un jersey de renos horroroso y Paco tiene que ponérselo delante de ella (y luego sale a la calle con él). Fórmula: abuela.",
+   "numero": 30,
+   "slug": "jersey-renos",
+   "portada_ms": 2200
   },
   {
    "fecha": "2026-12-07",
