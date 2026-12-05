@@ -76,7 +76,7 @@
   },
   {
    "fecha": "2026-12-05",
-   "estado": "programado",
+   "estado": "publicado",
    "adviento": 5,
    "tema": "La foto de Navidad familiar",
    "idea": "Foto de grupo con el temporizador: Paco mete barriga justo en el clic y le sale todo mal. Fórmula: mete barriga.",
@@ -96,10 +96,13 @@
   },
   {
    "fecha": "2026-12-07",
-   "estado": "libre",
+   "estado": "programado",
    "adviento": 7,
    "tema": "Lunes de diciembre, 4 grados",
-   "idea": "Despertador del lunes con frío polar: salir de la manta es una misión imposible. Fórmula: El lunes de Paco."
+   "idea": "Despertador del lunes con frío polar: salir de la manta es una misión imposible. Fórmula: El lunes de Paco.",
+   "numero": 31,
+   "slug": "lunes-frio",
+   "portada_ms": 2000
   },
   {
    "fecha": "2026-12-08",
