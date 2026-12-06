@@ -86,7 +86,7 @@
   },
   {
    "fecha": "2026-12-06",
-   "estado": "programado",
+   "estado": "publicado",
    "adviento": 6,
    "tema": "El jersey de renos de la abuela",
    "idea": "La abuela le regala un jersey de renos horroroso y Paco tiene que ponérselo delante de ella (y luego sale a la calle con él). Fórmula: abuela.",
@@ -106,10 +106,13 @@
   },
   {
    "fecha": "2026-12-08",
-   "estado": "libre",
+   "estado": "programado",
    "adviento": 8,
    "tema": "El último trozo de turrón",
-   "idea": "Festivo en familia: queda un trozo de turrón y nadie lo coge por educación. Fórmula: La última croqueta."
+   "idea": "Festivo en familia: queda un trozo de turrón y nadie lo coge por educación. Fórmula: La última croqueta.",
+   "numero": 32,
+   "slug": "ultimo-turron",
+   "portada_ms": 3500
   },
   {
    "fecha": "2026-12-09",

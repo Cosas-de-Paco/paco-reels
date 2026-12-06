@@ -93,3 +93,4 @@ Cada vez que la tarea produzca un reel, antes de elegir tema saca en Metricool (
 | 24 La llamada de mamá (primero con la guía) | 2026-11-28 | 1803 | 74 % | 20,0 s | 0 | Datos del 2 dic. Récord de la cuenta |
 | 25 El calendario de Adviento | 2026-12-01 | 2214 | 80 % | 25,2 s | 0 | Datos del 4 dic. Nuevo récord |
 | 26 Las luces del árbol | 2026-12-02 | 1880 | 81 % | 22,5 s | 1 | Datos del 4 dic |
+| 27 El polvorón | 2026-12-03 | 1659 | 80 % | 21,2 s | 3 | Datos del 6 dic |

@@ -13,7 +13,7 @@ Adviento (3-24 dic): temas asignados en calendario.json, no repetirlos después.
 - Propósitos de Año Nuevo
 - El abrigo y el frío de la mañana
 - Atasco de compras navideñas en el centro comercial
-- La última croqueta, versión turrón: queda un trozo de turrón y nadie lo coge
+- ~~La última croqueta, versión turrón: queda un trozo de turrón y nadie lo coge~~ (reel 32, 8 dic)
 - ~~La madre que llama justo cuando te pones a ver algo~~ (reservado para el 28 nov, intro aprobada)
 - El grupo de WhatsApp de padres del cole / del trabajo y el «¿quién trae qué?»
 - El jefe que manda un correo el viernes a las 17:59
