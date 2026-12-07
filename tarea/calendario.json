@@ -96,7 +96,7 @@
   },
   {
    "fecha": "2026-12-07",
-   "estado": "programado",
+   "estado": "publicado",
    "adviento": 7,
    "tema": "Lunes de diciembre, 4 grados",
    "idea": "Despertador del lunes con frío polar: salir de la manta es una misión imposible. Fórmula: El lunes de Paco.",
@@ -116,10 +116,13 @@
   },
   {
    "fecha": "2026-12-09",
-   "estado": "libre",
+   "estado": "programado",
    "adviento": 9,
    "tema": "Envolver un regalo",
-   "idea": "El celo que no encuentra el principio, el papel que no llega, el gato dentro de la caja. Fórmula: ley de Murphy."
+   "idea": "El celo que no encuentra el principio, el papel que no llega, el gato dentro de la caja. Fórmula: ley de Murphy.",
+   "numero": 33,
+   "slug": "envolver-regalo",
+   "portada_ms": 27500
   },
   {
    "fecha": "2026-12-10",

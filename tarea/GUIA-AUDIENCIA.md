@@ -94,3 +94,4 @@ Cada vez que la tarea produzca un reel, antes de elegir tema saca en Metricool (
 | 25 El calendario de Adviento | 2026-12-01 | 2214 | 80 % | 25,2 s | 0 | Datos del 4 dic. Nuevo récord |
 | 26 Las luces del árbol | 2026-12-02 | 1880 | 81 % | 22,5 s | 1 | Datos del 4 dic |
 | 27 El polvorón | 2026-12-03 | 1659 | 80 % | 21,2 s | 3 | Datos del 6 dic |
+| 28 El amigo invisible de la oficina | 2026-12-04 | 1623 | 69 % | 18,6 s | 0 | Datos del 7 dic |
