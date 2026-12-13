@@ -1,5 +1,5 @@
 {
- "nota": "Fechas de publicacion 10:00 Europe/Madrid. estado: libre | programado | publicado | fallo | reservado. Del 1 al 24 de diciembre (Adviento) se publica TODOS los dias; despues se vuelve a dias alternos. Las fechas con 'adviento' llevan tema e idea aprobados: ver TAREA.md, seccion Adviento. Al acabarse la lista, anadir fechas cada 2 dias desde la ultima.",
+ "nota": "Fechas de publicacion 10:00 Europe/Madrid. estado: libre | programado | publicado | fallo | reservado. Del 1 al 24 de diciembre (Adviento) se publica TODOS los dias; despues se vuelve a dias alternos. Las fechas con 'adviento' llevan tema e idea aprobados: ver TAREA.md, seccion Adviento. Al acabarse la lista, anadir fechas cada 2 dias desde la ultima. 13 dic: del 10 al 13 no se publico (estado perdido). Temas reajustados: se descartan El villancico pegadizo y El regalo escondido; El regalo horrible pasa al 26 y El turron duro al 28 (dias alternos, sin adviento).",
  "reels": [
   {
    "fecha": "2026-11-20",
@@ -106,7 +106,7 @@
   },
   {
    "fecha": "2026-12-08",
-   "estado": "programado",
+   "estado": "publicado",
    "adviento": 8,
    "tema": "El último trozo de turrón",
    "idea": "Festivo en familia: queda un trozo de turrón y nadie lo coge por educación. Fórmula: La última croqueta.",
@@ -116,7 +116,7 @@
   },
   {
    "fecha": "2026-12-09",
-   "estado": "programado",
+   "estado": "publicado",
    "adviento": 9,
    "tema": "Envolver un regalo",
    "idea": "El celo que no encuentra el principio, el papel que no llega, el gato dentro de la caja. Fórmula: ley de Murphy.",
@@ -126,59 +126,65 @@
   },
   {
    "fecha": "2026-12-10",
-   "estado": "libre",
+   "estado": "perdido",
    "adviento": 10,
    "tema": "La cena de empresa",
-   "idea": "El jefe coge el micro en la cena de empresa y Paco acaba en el karaoke. Fórmula: trabajo + vergüenza."
+   "idea": "El jefe coge el micro en la cena de empresa y Paco acaba en el karaoke. Fórmula: trabajo + vergüenza.",
+   "nota": "No se publicó (la tarea automática no corrió del 8 al 12 dic). Tema movido o descartado; no se publica atrasado."
   },
   {
    "fecha": "2026-12-11",
-   "estado": "libre",
+   "estado": "perdido",
    "adviento": 11,
    "tema": "El regalo escondido",
-   "idea": "Paco esconde el regalo de su pareja y ella lo encuentra en todos los escondites. Fórmula: pareja."
+   "idea": "Paco esconde el regalo de su pareja y ella lo encuentra en todos los escondites. Fórmula: pareja.",
+   "nota": "No se publicó (la tarea automática no corrió del 8 al 12 dic). Tema movido o descartado; no se publica atrasado."
   },
   {
    "fecha": "2026-12-12",
-   "estado": "libre",
+   "estado": "perdido",
    "adviento": 12,
    "tema": "Las luces del vecino",
-   "idea": "Paco pone luces en el balcón; el vecino pone más; escalada hasta dejar sin luz al barrio. Fórmula: escalada tipo termostato."
+   "idea": "Paco pone luces en el balcón; el vecino pone más; escalada hasta dejar sin luz al barrio. Fórmula: escalada tipo termostato.",
+   "nota": "No se publicó (la tarea automática no corrió del 8 al 12 dic). Tema movido o descartado; no se publica atrasado."
   },
   {
    "fecha": "2026-12-13",
-   "estado": "libre",
+   "estado": "perdido",
    "adviento": 13,
    "tema": "Mamá organiza Nochebuena",
-   "idea": "Mamá llama para preguntar cuántos sois y qué traes; acaba encargándole a Paco 40 croquetas. Fórmula: La llamada de mamá."
+   "idea": "Mamá llama para preguntar cuántos sois y qué traes; acaba encargándole a Paco 40 croquetas. Fórmula: La llamada de mamá.",
+   "nota": "No se publicó (la tarea automática no corrió del 8 al 12 dic). Tema movido o descartado; no se publica atrasado."
   },
   {
    "fecha": "2026-12-14",
-   "estado": "libre",
+   "estado": "reservado",
    "adviento": 14,
-   "tema": "El villancico pegadizo",
-   "idea": "Un villancico suena en la oficina a las 9:00 y a Paco se le queda en la cabeza todo el día. Fórmula: frustración del lunes."
+   "tema": "Mamá organiza Nochebuena",
+   "idea": "Mamá llama para preguntar cuántos sois y qué traes; acaba encargándole a Paco 40 croquetas. Fórmula: La llamada de mamá.",
+   "nota": "Lo produce a mano el hilo del proyecto del 13 dic; la tarea no debe tocarlo."
   },
   {
    "fecha": "2026-12-15",
-   "estado": "libre",
+   "estado": "reservado",
    "adviento": 15,
-   "tema": "El regalo horrible",
-   "idea": "Abrir un regalo horrible delante de quien lo ha hecho y fingir que encanta. Fórmula: familia."
+   "tema": "La cena de empresa",
+   "idea": "El jefe coge el micro en la cena de empresa y Paco acaba en el karaoke. Fórmula: trabajo + vergüenza.",
+   "nota": "Lo produce a mano el hilo del proyecto del 13 dic; la tarea no debe tocarlo."
   },
   {
    "fecha": "2026-12-16",
    "estado": "libre",
    "adviento": 16,
-   "tema": "La báscula de diciembre",
-   "idea": "Tras las comidas de empresa, Paco se sube a la báscula y negocia con ella. Fórmula: mete barriga."
+   "tema": "Las luces del vecino",
+   "idea": "Paco pone luces en el balcón; el vecino pone más; escalada hasta dejar sin luz al barrio. Fórmula: escalada tipo termostato."
   },
   {
    "fecha": "2026-12-17",
    "estado": "libre",
    "adviento": 17,
-   "tema": "El turrón duro",
-   "idea": "El turrón duro de la abuela contra los dientes de Paco. Fórmula: abuela + comida."
+   "tema": "La báscula de diciembre",
+   "idea": "Tras las comidas de empresa, Paco se sube a la báscula y negocia con ella. Fórmula: mete barriga."
   },
   {
    "fecha": "2026-12-18",
@@ -231,11 +237,15 @@
   },
   {
    "fecha": "2026-12-26",
-   "estado": "libre"
+   "estado": "libre",
+   "tema": "El regalo horrible",
+   "idea": "Abrir un regalo horrible delante de quien lo ha hecho y fingir que encanta. Fórmula: familia. (Tras abrir los regalos de Navidad.)"
   },
   {
    "fecha": "2026-12-28",
-   "estado": "libre"
+   "estado": "libre",
+   "tema": "El turrón duro",
+   "idea": "El turrón duro de la abuela contra los dientes de Paco. Fórmula: abuela + comida."
   },
   {
    "fecha": "2026-12-30",
