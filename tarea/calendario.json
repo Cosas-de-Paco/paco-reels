@@ -162,7 +162,10 @@
    "adviento": 14,
    "tema": "Mamá organiza Nochebuena",
    "idea": "Mamá llama para preguntar cuántos sois y qué traes; acaba encargándole a Paco 40 croquetas. Fórmula: La llamada de mamá.",
-   "nota": "Lo produce a mano el hilo del proyecto del 13 dic; la tarea no debe tocarlo."
+   "nota": "Lo produce a mano el hilo del proyecto del 13 dic; la tarea no debe tocarlo.",
+   "numero": 34,
+   "slug": "mama-nochebuena",
+   "portada_ms": 10000
   },
   {
    "fecha": "2026-12-15",
@@ -170,7 +173,10 @@
    "adviento": 15,
    "tema": "La cena de empresa",
    "idea": "El jefe coge el micro en la cena de empresa y Paco acaba en el karaoke. Fórmula: trabajo + vergüenza.",
-   "nota": "Lo produce a mano el hilo del proyecto del 13 dic; la tarea no debe tocarlo."
+   "nota": "Lo produce a mano el hilo del proyecto del 13 dic; la tarea no debe tocarlo.",
+   "numero": 35,
+   "slug": "cena-empresa",
+   "portada_ms": 15500
   },
   {
    "fecha": "2026-12-16",
