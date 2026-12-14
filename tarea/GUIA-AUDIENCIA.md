@@ -95,3 +95,8 @@ Cada vez que la tarea produzca un reel, antes de elegir tema saca en Metricool (
 | 26 Las luces del árbol | 2026-12-02 | 1880 | 81 % | 22,5 s | 1 | Datos del 4 dic |
 | 27 El polvorón | 2026-12-03 | 1659 | 80 % | 21,2 s | 3 | Datos del 6 dic |
 | 28 El amigo invisible de la oficina | 2026-12-04 | 1623 | 69 % | 18,6 s | 0 | Datos del 7 dic |
+| 29 La foto de Navidad familiar | 2026-12-05 | 2664 | 79 % | 24,6 s | 0 | Datos del 14 dic. Nuevo récord de vistas |
+| 30 El jersey de renos | 2026-12-06 | 1640 | 71 % | 17,1 s | 0 | Datos del 14 dic |
+| 31 Lunes de diciembre, 4 grados | 2026-12-07 | 1862 | 76 % | 17,1 s | 0 | Datos del 14 dic |
+| 32 El último trozo de turrón (primero en 80s Cel Anime) | 2026-12-08 | 1525 | 78 % | 18,5 s | 0 | Datos del 14 dic |
+| 33 Envolver un regalo | 2026-12-09 | 259 | 64 % | 12,5 s | 0 | Datos del 14 dic. Se hundió pese a un arranque aceptable; después la tarea no corrió 4 días (sin reels del 10 al 13) |

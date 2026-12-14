@@ -19,3 +19,4 @@ Adviento (3-24 dic): temas asignados en calendario.json, no repetirlos después.
 - El jefe que manda un correo el viernes a las 17:59
 - La pareja y el mando de la tele (qué vemos esta noche)
 - La báscula después del puente
+- ~~Las luces del vecino: escalada de luces en el balcón hasta el apagón del barrio~~ (reel 36, 16 dic)

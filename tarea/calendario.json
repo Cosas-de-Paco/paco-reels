@@ -158,7 +158,7 @@
   },
   {
    "fecha": "2026-12-14",
-   "estado": "programado",
+   "estado": "publicado",
    "adviento": 14,
    "tema": "Mamá organiza Nochebuena",
    "idea": "Mamá llama para preguntar cuántos sois y qué traes; acaba encargándole a Paco 40 croquetas. Fórmula: La llamada de mamá.",
@@ -180,10 +180,13 @@
   },
   {
    "fecha": "2026-12-16",
-   "estado": "libre",
+   "estado": "programado",
    "adviento": 16,
    "tema": "Las luces del vecino",
-   "idea": "Paco pone luces en el balcón; el vecino pone más; escalada hasta dejar sin luz al barrio. Fórmula: escalada tipo termostato."
+   "idea": "Paco pone luces en el balcón; el vecino pone más; escalada hasta dejar sin luz al barrio. Fórmula: escalada tipo termostato.",
+   "numero": 36,
+   "slug": "luces-vecino",
+   "portada_ms": 4500
   },
   {
    "fecha": "2026-12-17",
