@@ -134,10 +134,17 @@ export function paco(g, e, x, y, s, o = {}) {
   g.save(); g.translate(x, y); g.scale(s, s);
   // body: hoodie
   const sh = [[-150, 175], [150, 175], [250, 205], [312, 272], [342, 400], [360, 900, 1], [-360, 900, 1], [-342, 400], [-312, 272], [-250, 205]];
+  if (o.vest) {   // camiseta de tirantes: hombros y brazos al aire
+    cel(g, sh, { ...C.skin, so: [-46, -30], ho: [18, 14], rim: { c: '#ff8ab0', d: [7, 0] }, lw: 5 });
+    for (const sd of [-1, 1]) line(g, [[sd * 250, 420], [sd * 262, 600], [sd * 270, 900]], C.skin.l, 4);   // brazos pegados al cuerpo
+    cel(g, [[-160, 175, 1], [-112, 175, 1], [-100, 250], [0, 290], [100, 250], [112, 175, 1], [160, 175, 1], [215, 330], [228, 900, 1], [-228, 900, 1], [-215, 330]],
+      { f: '#f4f1ea', s: '#b8b0c8', h: '#ffffff', l: '#3a3448', so: [-30, -24], ho: [10, 8], lw: 5 });
+  } else {
   cel(g, sh, { ...C.hood, so: [-46, -30], ho: [18, 14], rim: { c: '#ff7aa8', d: [7, 0] }, lw: 5,
     sh: [[[-40, 360], [-10, 900], [-60, 900]], [[60, 400], [40, 900], [90, 900]]] });
   cel(g, [[-170, 160], [0, 120], [170, 160], [130, 250], [0, 290], [-130, 250]], { ...C.hood, f: mix(C.hood.f, '#000000', .1), so: [-20, -14], lw: 5 });   // hood ring
   for (const sx of [-60, 60]) { cel(g, [[sx - 7, 250], [sx + 7, 250], [sx + 9, 420], [sx - 5, 420]], { ...C.string, lw: 3 }); cel(g, [[sx - 12, 418], [sx + 12, 418], [sx + 10, 450], [sx - 10, 450]], { ...C.string, f: '#c8c0b0', lw: 3 }); }
+  }
   cel(g, [[-80, 150], [80, 150], [70, 230], [-70, 230]], { ...C.skin, so: [-10, -26], lw: 4 });   // neck
   // ears
   for (const side of [-1, 1]) cel(g, [[side * 206, -30], [side * 250, -20], [side * 262, 30], [side * 240, 70], [side * 206, 60]], { ...C.skin, so: [side * -8, -8], lw: 4.5 });
@@ -145,6 +152,8 @@ export function paco(g, e, x, y, s, o = {}) {
   const shock = o.expr === 'shock';
   cel(g, headPts, { ...(o.colour || C.skin), so: [-34, -30], ho: [16, 14], rim: { c: '#ff8ab0', d: [8, 0] }, lw: 5,
     sh: [[[-150, -110], [150, -110], [200, -60], [-200, -60]]] });   // hair cast shadow on forehead
+  // mofletes hinchados (aguantar la respiración)
+  if (o.expr === 'puff') for (const sd of [-1, 1]) cel(g, [[sd * 150, 20], [sd * 236, 40], [sd * 262, 100], [sd * 230, 160], [sd * 150, 170]], { ...(o.colour || C.skin), so: [sd * -10, -10], lw: 5 });
   // blush
   if (!shock) { g.fillStyle = rgba('#ff8a8a', .35); for (const sx of [-150, 150]) { g.beginPath(); g.ellipse(sx, 92, 46, 22, 0, 0, TAU); g.fill(); } }
   // hair
@@ -173,6 +182,8 @@ export function paco(g, e, x, y, s, o = {}) {
     const P = [[-46, 120], [0, 110], [46, 120], [56, 190], [0, 236], [-56, 190]];
     cel(g, P, { f: C.mouth, l: C.eyeL, lw: 5, clipFn: (g) => { g.fillStyle = C.tongue; g.beginPath(); g.ellipse(0, 232, 50, 34, 0, 0, TAU); g.fill(); g.fillStyle = '#fbf6ee'; g.fillRect(-46, 108, 92, 18); } });
   }
+  else if (m === 'smile') { cel(g, [[-66, 128, 1], [66, 128, 1], [44, 180], [0, 198], [-44, 180]], { f: C.mouth, l: C.eyeL, lw: 5, clipFn: (g) => { g.fillStyle = '#fbf6ee'; g.fillRect(-70, 124, 140, 20); g.fillStyle = C.tongue; g.beginPath(); g.ellipse(0, 200, 40, 22, 0, 0, TAU); g.fill(); } }); }
+  else if (m === 'puff') { g.fillStyle = C.eyeL; g.beginPath(); g.ellipse(0, 156, 16, 10, 0, 0, TAU); g.fill(); }
   // sweat drop
   if (o.sweat) { const sy = 40 * o.sweat; cel(g, [[200, -110 + sy, 1], [222, -66 + sy], [214, -40 + sy], [190, -40 + sy], [182, -66 + sy]], { f: '#bfe8ff', s: '#6aaee0', h: '#ffffff', l: '#2a4a7a', so: [-6, -6], ho: [3, 3], lw: 3.5 }); }
   g.restore();

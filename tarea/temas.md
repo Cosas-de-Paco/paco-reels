@@ -20,3 +20,4 @@ Adviento (3-24 dic): temas asignados en calendario.json, no repetirlos después.
 - La pareja y el mando de la tele (qué vemos esta noche)
 - La báscula después del puente
 - ~~Las luces del vecino: escalada de luces en el balcón hasta el apagón del barrio~~ (reel 36, 16 dic)
+- ~~La báscula de diciembre: mete barriga, se quita la ropa, negocia con la báscula y acaba quitándole las pilas~~ (reel 37, 17 dic)

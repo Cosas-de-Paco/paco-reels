@@ -169,7 +169,7 @@
   },
   {
    "fecha": "2026-12-15",
-   "estado": "programado",
+   "estado": "publicado",
    "adviento": 15,
    "tema": "La cena de empresa",
    "idea": "El jefe coge el micro en la cena de empresa y Paco acaba en el karaoke. Fórmula: trabajo + vergüenza.",
@@ -191,10 +191,13 @@
   },
   {
    "fecha": "2026-12-17",
-   "estado": "libre",
+   "estado": "programado",
    "adviento": 17,
    "tema": "La báscula de diciembre",
-   "idea": "Tras las comidas de empresa, Paco se sube a la báscula y negocia con ella. Fórmula: mete barriga."
+   "idea": "Tras las comidas de empresa, Paco se sube a la báscula y negocia con ella. Fórmula: mete barriga.",
+   "numero": 37,
+   "slug": "bascula",
+   "portada_ms": 7500
   },
   {
    "fecha": "2026-12-18",
