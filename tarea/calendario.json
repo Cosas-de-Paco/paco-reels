@@ -191,7 +191,7 @@
   },
   {
    "fecha": "2026-12-17",
-   "estado": "programado",
+   "estado": "publicado",
    "adviento": 17,
    "tema": "La báscula de diciembre",
    "idea": "Tras las comidas de empresa, Paco se sube a la báscula y negocia con ella. Fórmula: mete barriga.",
@@ -213,10 +213,13 @@
   },
   {
    "fecha": "2026-12-19",
-   "estado": "libre",
+   "estado": "programado",
    "adviento": 19,
    "tema": "Compras de última hora",
-   "idea": "Centro comercial el sábado antes de Navidad: aparcar, colas y el regalo agotado. Fórmula: aparcamiento + Murphy."
+   "idea": "Centro comercial el sábado antes de Navidad: aparcar, colas y el regalo agotado. Fórmula: aparcamiento + Murphy.",
+   "numero": 39,
+   "slug": "compras-ultima-hora",
+   "portada_ms": 3700
   },
   {
    "fecha": "2026-12-20",
