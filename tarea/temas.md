@@ -23,3 +23,4 @@ Adviento (3-24 dic): temas asignados en calendario.json, no repetirlos después.
 - ~~La báscula de diciembre: mete barriga, se quita la ropa, negocia con la báscula y acaba quitándole las pilas~~ (reel 37, 17 dic)
 - ~~Volver a casa por Navidad: la maleta que no cierra, «tráete la maleta vacía» y mamá la llena de tuppers en la estación~~ (reel 38, 18 dic)
 - ~~Compras de última hora: la señora le quita la plaza, 14 vueltas, número 87, el último robot se lo lleva la señora, por internet llega el 7 de enero y todos los coches son iguales~~ (reel 39, 19 dic)
+- ~~El tupper de la abuela: la abuela le apila tuppers hasta taparle la cara, «¡y me devuelves los tuppers!», en casa tiene 43 sin devolver y le caen encima~~ (reel 40, 20 dic)

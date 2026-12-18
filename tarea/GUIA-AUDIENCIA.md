@@ -101,3 +101,4 @@ Cada vez que la tarea produzca un reel, antes de elegir tema saca en Metricool (
 | 32 El último trozo de turrón (primero en 80s Cel Anime) | 2026-12-08 | 1525 | 78 % | 18,5 s | 0 | Datos del 14 dic |
 | 33 Envolver un regalo | 2026-12-09 | 259 | 64 % | 12,5 s | 0 | Datos del 14 dic. Se hundió pese a un arranque aceptable; después la tarea no corrió 4 días (sin reels del 10 al 13) |
 | 34 Mamá organiza Nochebuena | 2026-12-14 | 1607 | 75 % | 21,1 s | 0 | Datos del 17 dic |
+| 35 La cena de empresa | 2026-12-15 | 1317 | 78 % | 15,2 s | 0 | Datos del 18 dic |
