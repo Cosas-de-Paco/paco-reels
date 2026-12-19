@@ -24,3 +24,4 @@ Adviento (3-24 dic): temas asignados en calendario.json, no repetirlos después.
 - ~~Volver a casa por Navidad: la maleta que no cierra, «tráete la maleta vacía» y mamá la llena de tuppers en la estación~~ (reel 38, 18 dic)
 - ~~Compras de última hora: la señora le quita la plaza, 14 vueltas, número 87, el último robot se lo lleva la señora, por internet llega el 7 de enero y todos los coches son iguales~~ (reel 39, 19 dic)
 - ~~El tupper de la abuela: la abuela le apila tuppers hasta taparle la cara, «¡y me devuelves los tuppers!», en casa tiene 43 sin devolver y le caen encima~~ (reel 40, 20 dic)
+- ~~El décimo de la oficina: «yo no juego, es tirar el dinero», todos llevan décimo, el jefe cierra la oficina si toca, agotados, 140 € en papeletas y a la compañera le sobra uno~~ (reel 41, 21 dic)

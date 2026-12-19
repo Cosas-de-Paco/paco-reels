@@ -213,7 +213,7 @@
     },
     {
       "fecha": "2026-12-19",
-      "estado": "programado",
+      "estado": "publicado",
       "adviento": 19,
       "tema": "Compras de última hora",
       "idea": "Centro comercial el sábado antes de Navidad: aparcar, colas y el regalo agotado. Fórmula: aparcamiento + Murphy.",
@@ -235,10 +235,13 @@
     },
     {
       "fecha": "2026-12-21",
-      "estado": "libre",
+      "estado": "programado",
       "adviento": 21,
       "tema": "El décimo de la oficina",
-      "idea": "Víspera del sorteo: todos en la oficina llevan el décimo menos Paco. Fórmula: trabajo + miedo a quedarse fuera."
+      "idea": "Víspera del sorteo: todos en la oficina llevan el décimo menos Paco. Fórmula: trabajo + miedo a quedarse fuera.",
+      "numero": 41,
+      "slug": "decimo-oficina",
+      "portada_ms": 4500
     },
     {
       "fecha": "2026-12-22",
