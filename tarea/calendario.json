@@ -224,7 +224,7 @@
     },
     {
       "fecha": "2026-12-20",
-      "estado": "programado",
+      "estado": "publicado",
       "adviento": 20,
       "tema": "El tupper de la abuela",
       "idea": "La abuela no te deja irte sin cinco tuppers y Paco ya no puede con ellos. Fórmula: abuela + comida.",
@@ -246,10 +246,13 @@
     },
     {
       "fecha": "2026-12-22",
-      "estado": "libre",
+      "estado": "programado",
       "adviento": 22,
       "tema": "El Gordo",
-      "idea": "Día de la lotería: Paco comprueba su décimo número a número… Fórmula: suspense + giro."
+      "idea": "Día de la lotería: Paco comprueba su décimo número a número… Fórmula: suspense + giro.",
+      "numero": 42,
+      "slug": "el-gordo",
+      "portada_ms": 12000
     },
     {
       "fecha": "2026-12-23",

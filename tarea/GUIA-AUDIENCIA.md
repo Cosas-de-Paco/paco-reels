@@ -103,3 +103,4 @@ Cada vez que la tarea produzca un reel, antes de elegir tema saca en Metricool (
 | 34 Mamá organiza Nochebuena | 2026-12-14 | 1607 | 75 % | 21,1 s | 0 | Datos del 17 dic |
 | 35 La cena de empresa | 2026-12-15 | 1317 | 78 % | 15,2 s | 0 | Datos del 18 dic |
 | 36 Las luces del vecino | 2026-12-16 | 1542 | 78 % | 20,0 s | 0 | Datos del 19 dic |
+| 37 La báscula de diciembre | 2026-12-17 | 1389 | 75 % | 15,6 s | 0 | Datos del 20 dic |
