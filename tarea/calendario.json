@@ -235,7 +235,7 @@
     },
     {
       "fecha": "2026-12-21",
-      "estado": "programado",
+      "estado": "publicado",
       "adviento": 21,
       "tema": "El décimo de la oficina",
       "idea": "Víspera del sorteo: todos en la oficina llevan el décimo menos Paco. Fórmula: trabajo + miedo a quedarse fuera.",
@@ -257,10 +257,13 @@
     },
     {
       "fecha": "2026-12-23",
-      "estado": "libre",
+      "estado": "programado",
       "adviento": 23,
       "tema": "Mamá cocina para cuarenta",
-      "idea": "Somos seis y mamá cocina como para cuarenta; Paco come hasta reventar. Fórmula: madre + glotonería."
+      "idea": "Somos seis y mamá cocina como para cuarenta; Paco come hasta reventar. Fórmula: madre + glotonería.",
+      "numero": 43,
+      "slug": "mama-cuarenta",
+      "portada_ms": 20000
     },
     {
       "fecha": "2026-12-24",
