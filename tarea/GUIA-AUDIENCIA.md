@@ -105,3 +105,4 @@ Cada vez que la tarea produzca un reel, antes de elegir tema saca en Metricool (
 | 36 Las luces del vecino | 2026-12-16 | 1542 | 78 % | 20,0 s | 0 | Datos del 19 dic |
 | 37 La báscula de diciembre | 2026-12-17 | 1389 | 75 % | 15,6 s | 0 | Datos del 20 dic |
 | 38 Volver a casa por Navidad | 2026-12-18 | 1355 | 74 % | 15,1 s | 0 | Datos del 21 dic |
+| 39 Compras de última hora | 2026-12-19 | 1987 | 75 % | 22,5 s | 0 | Datos del 22 dic |

@@ -246,7 +246,7 @@
     },
     {
       "fecha": "2026-12-22",
-      "estado": "programado",
+      "estado": "publicado",
       "adviento": 22,
       "tema": "El Gordo",
       "idea": "Día de la lotería: Paco comprueba su décimo número a número… Fórmula: suspense + giro.",
@@ -268,10 +268,13 @@
     },
     {
       "fecha": "2026-12-24",
-      "estado": "libre",
+      "estado": "programado",
       "adviento": 24,
       "tema": "Nochebuena con el cuñado",
-      "idea": "El cuñado que lo sabe todo en la cena de Nochebuena y la última gamba. Fórmula: familia + La última croqueta."
+      "idea": "El cuñado que lo sabe todo en la cena de Nochebuena y la última gamba. Fórmula: familia + La última croqueta.",
+      "numero": 44,
+      "slug": "cunado-nochebuena",
+      "portada_ms": 2600
     },
     {
       "fecha": "2026-12-26",
