@@ -106,3 +106,5 @@ Cada vez que la tarea produzca un reel, antes de elegir tema saca en Metricool (
 | 37 La báscula de diciembre | 2026-12-17 | 1389 | 75 % | 15,6 s | 0 | Datos del 20 dic |
 | 38 Volver a casa por Navidad | 2026-12-18 | 1355 | 74 % | 15,1 s | 0 | Datos del 21 dic |
 | 39 Compras de última hora | 2026-12-19 | 1987 | 75 % | 22,5 s | 0 | Datos del 22 dic |
+| 40 El tupper de la abuela | 2026-12-20 | 1503 | 77 % | 14,8 s | 0 | Datos del 24 dic |
+| 41 El décimo de la oficina | 2026-12-21 | 1654 | 73 % | 21,4 s | 0 | Datos del 24 dic |

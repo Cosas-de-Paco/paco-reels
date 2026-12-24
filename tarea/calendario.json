@@ -268,7 +268,7 @@
     },
     {
       "fecha": "2026-12-24",
-      "estado": "programado",
+      "estado": "publicado",
       "adviento": 24,
       "tema": "Nochebuena con el cuñado",
       "idea": "El cuñado que lo sabe todo en la cena de Nochebuena y la última gamba. Fórmula: familia + La última croqueta.",
@@ -279,9 +279,12 @@
     },
     {
       "fecha": "2026-12-26",
-      "estado": "libre",
+      "estado": "programado",
       "tema": "El regalo horrible",
-      "idea": "Abrir un regalo horrible delante de quien lo ha hecho y fingir que encanta. Fórmula: familia. (Tras abrir los regalos de Navidad.)"
+      "idea": "Abrir un regalo horrible delante de quien lo ha hecho y fingir que encanta. Fórmula: familia. (Tras abrir los regalos de Navidad.)",
+      "numero": 45,
+      "slug": "regalo-horrible",
+      "portada_ms": 6500
     },
     {
       "fecha": "2026-12-28",
