@@ -279,7 +279,7 @@
     },
     {
       "fecha": "2026-12-26",
-      "estado": "programado",
+      "estado": "publicado",
       "tema": "El regalo horrible",
       "idea": "Abrir un regalo horrible delante de quien lo ha hecho y fingir que encanta. Fórmula: familia. (Tras abrir los regalos de Navidad.)",
       "numero": 45,
@@ -289,9 +289,12 @@
     },
     {
       "fecha": "2026-12-28",
-      "estado": "libre",
+      "estado": "programado",
       "tema": "El turrón duro",
-      "idea": "El turrón duro de la abuela contra los dientes de Paco. Fórmula: abuela + comida."
+      "idea": "El turrón duro de la abuela contra los dientes de Paco. Fórmula: abuela + comida.",
+      "numero": 46,
+      "slug": "turron-duro",
+      "portada_ms": 8600
     },
     {
       "fecha": "2026-12-30",
