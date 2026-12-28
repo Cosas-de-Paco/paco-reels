@@ -9,7 +9,7 @@ Adviento (3-24 dic): temas asignados en calendario.json, no repetirlos después.
 - Lotería de Navidad (sorteo 22 dic): el décimo compartido con la oficina
 - Montar el árbol y las luces enredadas
 - Comida familiar de Navidad: el cuñado
-- Las uvas de Nochevieja a destiempo
+- ~~Las uvas de Nochevieja a destiempo~~ (hecho como ensayo de las uvas, reel 47)
 - Propósitos de Año Nuevo
 - El abrigo y el frío de la mañana
 - Atasco de compras navideñas en el centro comercial
@@ -30,3 +30,4 @@ Adviento (3-24 dic): temas asignados en calendario.json, no repetirlos después.
 - ~~Nochebuena con el cuñado: queda una gamba, el cuñado se la quita para enseñar a pelarla, lo sabe todo (vino, GPS, turrón), la aprieta, sale disparada a la boca de Paco, mamá trae una bandeja y vuelta a empezar~~ (reel 44, 24 dic)
 - ~~El regalo horrible: el cuñado le regala un autorretrato al óleo, Paco fuerza la sonrisa («¡Me… ENCANTA!»), el cuñado tenía cuatro, mamá los cuelga por el salón, los ojos de los cuadros le siguen y el último guiña~~ (reel 45, 26 dic)
 - ~~El turrón duro: la abuela planta una tableta de turrón duro, Paco muerde («¡CRAC!», dientes vibrando, turrón intacto), el cuchillo se dobla, el martillo rompe el plato y pierde la cabeza, la abuela lo parte con una mano y se lo come con 87 años, y trae tres tabletas más «para que practiques»~~ (reel 46, 28 dic)
+- ~~Ensayo de las uvas: el 30 de diciembre mamá pone las uvas con el ensayo de la tele, Paco se come una en los cuartos, la uva 7 tiene pepitas y se atasca, en la 12 le quedan cinco y se las mete todas, «mañana, las de verdad» y mamá trae otras 12 «desde los cuartos»~~ (reel 47, 30 dic)

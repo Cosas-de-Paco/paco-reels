@@ -289,7 +289,7 @@
     },
     {
       "fecha": "2026-12-28",
-      "estado": "programado",
+      "estado": "publicado",
       "tema": "El turrón duro",
       "idea": "El turrón duro de la abuela contra los dientes de Paco. Fórmula: abuela + comida.",
       "numero": 46,
@@ -299,6 +299,14 @@
     },
     {
       "fecha": "2026-12-30",
+      "estado": "programado",
+      "tema": "Ensayo de las uvas",
+      "numero": 47,
+      "slug": "ensayo-uvas",
+      "portada_ms": 14800
+    },
+    {
+      "fecha": "2027-01-01",
       "estado": "libre"
     }
   ]
