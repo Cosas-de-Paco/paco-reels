@@ -299,7 +299,7 @@
     },
     {
       "fecha": "2026-12-30",
-      "estado": "programado",
+      "estado": "publicado",
       "tema": "Ensayo de las uvas",
       "numero": 47,
       "slug": "ensayo-uvas",
@@ -308,6 +308,14 @@
     },
     {
       "fecha": "2027-01-01",
+      "estado": "programado",
+      "tema": "Propósitos de Año Nuevo",
+      "numero": 48,
+      "slug": "propositos",
+      "portada_ms": 10800
+    },
+    {
+      "fecha": "2027-01-03",
       "estado": "libre"
     }
   ]

@@ -10,7 +10,7 @@ Adviento (3-24 dic): temas asignados en calendario.json, no repetirlos después.
 - Montar el árbol y las luces enredadas
 - Comida familiar de Navidad: el cuñado
 - ~~Las uvas de Nochevieja a destiempo~~ (hecho como ensayo de las uvas, reel 47)
-- Propósitos de Año Nuevo
+- ~~Propósitos de Año Nuevo: el 1 de enero Paco escribe la lista (gimnasio, cero dulces, menos móvil); la mancuerna le dura 3 segundos, la abuela le pone turrón y se lo come, el móvil vibra y 4 horas después sigue con él; lo tacha todo y cambia 2027 por 2028; la abuela trae más turrón «que hoy no cuenta»~~ (reel 48, 1 ene)
 - El abrigo y el frío de la mañana
 - Atasco de compras navideñas en el centro comercial
 - ~~La última croqueta, versión turrón: queda un trozo de turrón y nadie lo coge~~ (reel 32, 8 dic)

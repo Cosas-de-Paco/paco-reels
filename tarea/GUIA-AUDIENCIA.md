@@ -111,3 +111,4 @@ Cada vez que la tarea produzca un reel, antes de elegir tema saca en Metricool (
 | 42 El Gordo | 2026-12-22 | 1638 | 70 % | 19,2 s | 1 | Datos del 26 dic |
 | 43 Mamá cocina para cuarenta | 2026-12-23 | 1545 | 75 % | 17,9 s | 0 | Datos del 26 dic |
 | 44 Nochebuena con el cuñado | 2026-12-24 | 1276 | 75 % | 14,7 s | 0 | Datos del 28 dic |
+| 45 El regalo horrible | 2026-12-26 | 1564 | 77 % | 17,4 s | 0 | Datos del 30 dic |
