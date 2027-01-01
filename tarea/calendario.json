@@ -308,7 +308,7 @@
     },
     {
       "fecha": "2027-01-01",
-      "estado": "programado",
+      "estado": "publicado",
       "tema": "Propósitos de Año Nuevo",
       "numero": 48,
       "slug": "propositos",
@@ -317,6 +317,14 @@
     },
     {
       "fecha": "2027-01-03",
+      "estado": "programado",
+      "tema": "¿Qué vemos?",
+      "numero": 49,
+      "slug": "que-vemos",
+      "portada_ms": 21500
+    },
+    {
+      "fecha": "2027-01-05",
       "estado": "libre"
     }
   ]
